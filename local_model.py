@@ -28,6 +28,47 @@ def validate(value, options):
     return value
 
 
+def bind_worker(proc):
+    """Release Windows model RAM even if the demo terminal is closed mid-call."""
+    if os.name != "nt":
+        return lambda: None
+    import ctypes as c
+    from ctypes.wintypes import DWORD, HANDLE
+
+    class Limits(c.Structure):
+        _fields_ = [
+            ("process_time", c.c_int64),
+            ("job_time", c.c_int64),
+            ("flags", DWORD),
+            ("min_ws", c.c_size_t),
+            ("max_ws", c.c_size_t),
+            ("active", DWORD),
+            ("affinity", c.c_size_t),
+            ("priority", DWORD),
+            ("schedule", DWORD),
+            ("io_counters", c.c_uint64 * 6),
+            ("memory_limits_and_peaks", c.c_size_t * 4),
+        ]
+
+    kernel = c.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateJobObjectW.restype = HANDLE
+    job = HANDLE(kernel.CreateJobObjectW(None, None))
+    if not job:
+        raise LocalError("Cannot create worker lifetime guard")
+
+    def close():
+        kernel.CloseHandle(job)
+
+    limits = Limits()
+    limits.flags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if not kernel.SetInformationJobObject(
+        job, 9, c.byref(limits), c.sizeof(limits)
+    ) or not kernel.AssignProcessToJobObject(job, HANDLE(proc._handle)):
+        close()
+        raise LocalError("Cannot attach model worker to the Windows job")
+    return close
+
+
 @contextmanager
 def session():
     exe = ROOT / "runtime" / ("llama-server.exe" if os.name == "nt" else "llama-server")
@@ -91,7 +132,9 @@ def session():
         )
     except OSError as exc:
         raise LocalError("Unable to start llama.cpp") from exc
+    release = None
     try:
+        release = bind_worker(proc)
         while True:
             if proc.poll() is not None:
                 raise LocalError(
@@ -155,6 +198,8 @@ def session():
 
         yield choose, log
     finally:
+        if release:
+            release()
         if proc.poll() is None:
             proc.terminate()
             try:
