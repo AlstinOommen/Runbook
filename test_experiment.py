@@ -25,3 +25,7 @@ class Checks(unittest.TestCase):
     def test_unknown(self):
         with self.assertRaises(ValueError):
             e.run("shell")
+
+    def test_replan(self):
+        trace = e.run("compound")["trace"]
+        self.assertTrue(any(row[0] == "replan" for row in trace))

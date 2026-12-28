@@ -14,7 +14,7 @@ main{padding:30px 0;display:grid;grid-template-columns:260px minmax(0,1fr);gap:3
 form{align-self:start;border-top:3px solid var(--accent);padding:17px;background:white}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}
 input,select,textarea,button{display:block;width:100%;padding:9px;background:white;color:var(--ink);font:15px Consolas,monospace;border:1px solid #91a5a9;border-radius:3px;margin-top:5px}
-textarea{height:136px;white-space:pre;font-size:13px}
+textarea{height:136px;white-space:pre;font-size:13px;resize:vertical}
 button{cursor:pointer;color:white;background:var(--accent);border:0;font:600 15px "Segoe UI";padding:12px}
 button:hover{filter:brightness(.86)}
 button:disabled{opacity:.55}
@@ -54,16 +54,16 @@ function table(head,rows){
 }
 function bar(k,v){return '<div class="bar"><span>'+esc(k)+'</span><div><i style="width:'+pct(v)+'"></i></div><b>'+pct(v)+'</b></div>'}
 function render(r,a){
-return '<div class="summary"><strong>'+(r.ok?"Recovered":"Unresolved")+'</strong> · '+r.probes+' probes attempted</div><h2>Execution trace</h2>'+table(["Step","Operation","Outcome","Evidence"],r.trace.map((v,i)=>[i+1,...v]))+
-'<h2>Model ranking</h2><p>Model scores appear for comparison under fixed order too.</p>'+Object.entries(r.scores).map(([k,v])=>bar(k,v)).join("")+
+return '<div class="summary"><strong>'+(r.ok?"Recovered":"Unresolved")+'</strong> · '+r.probes+(r.probes===1?' probe':' probes')+' attempted</div><h2>Execution trace</h2>'+table(["Step","Operation","Outcome","Evidence"],r.trace.map((v,i)=>[i+1,...v]))+
+'<h2>Initial model ranking</h2><p>Model scores appear for comparison under fixed order too.</p>'+Object.entries(r.scores).map(([k,v])=>bar(k,v)).join("")+
 '<p>Input signals (config, cache, index) · '+r.signals.join(" / ")+'</p>'
 }
 async function update(event){
  event?.preventDefault()
  const a={}
  for(const el of form.elements)if(el.name)a[el.name]=el.type==="number"||el.dataset.int?Number(el.value):el.value
- const button=form.querySelector("button")
- button.disabled=true
+
+ for(const field of form.elements)field.disabled=true
  msg.textContent="Running…"
  out.replaceChildren()
  try{
@@ -73,7 +73,7 @@ async function update(event){
   out.innerHTML=render(result,a)
   msg.textContent=""
  }catch(error){msg.textContent=error.message}
- finally{button.disabled=false}
+ finally{for(const field of form.elements)field.disabled=false}
 }
 form.onsubmit=update
 form.oninput=()=>{out.replaceChildren();msg.textContent="Run again to apply changes."}

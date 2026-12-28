@@ -106,7 +106,8 @@ def run(
             raise RuntimeError("Fixture did not fail")
         trace.append(["health", "degraded", "Aggregate check failed"])
         probes = 0
-        for tool in order:
+        while order:
+            tool = order.pop(0)
             probes += 1
             if tool == blocked:
                 trace.append([tool, "unavailable", "Skipped by fault injector"])
@@ -130,11 +131,22 @@ def run(
                 trace.append(["policy", "denied", "Writes require repair mode"])
                 break
             with db:
-                repair(db, tool, True)
+                repair(db, tool, mode == "repair")
             trace.append(["repair", tool, "Committed to isolated database"])
             if healthy():
                 break
             trace.append(["verify", "degraded", "Continue with remaining probes"])
+            if strategy == "learned" and order:
+                # Generate a fresh noisy observation from the residual fixture fault.
+                residual = next(k for k in TOOLS if broken(db, k))
+                observed = signals(residual, seed + 100000, 0.42)
+                revised = dict(
+                    zip(policy.classes_, policy.predict_proba([observed])[0])
+                )
+                order.sort(key=revised.get, reverse=True)
+                trace.append(
+                    ["replan", "updated", "Remaining probes · " + ", ".join(order)]
+                )
         ok = healthy()
         trace.append(
             ["verify", "healthy" if ok else "unresolved", "Fresh aggregate check"]
