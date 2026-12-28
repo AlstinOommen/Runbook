@@ -26,6 +26,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -65,6 +67,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -104,6 +108,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -143,6 +149,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -182,6 +190,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -221,6 +231,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -260,6 +272,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -299,6 +313,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -338,6 +354,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -377,6 +395,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -416,6 +436,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -455,6 +477,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -494,6 +518,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -533,6 +559,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -572,6 +600,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -611,6 +641,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -650,6 +682,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -689,6 +723,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -728,6 +764,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -767,6 +805,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -806,6 +846,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -845,6 +887,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -884,6 +928,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -923,6 +969,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -962,6 +1010,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1001,6 +1051,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1040,6 +1092,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1079,6 +1133,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1118,6 +1174,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1157,6 +1215,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1196,6 +1256,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1235,6 +1297,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1274,6 +1338,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1313,6 +1379,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1352,6 +1420,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1391,6 +1461,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1430,6 +1502,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1469,6 +1543,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1508,6 +1584,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1547,6 +1625,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -1591,6 +1671,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -1635,6 +1717,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -1679,6 +1763,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -1723,6 +1809,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -1767,6 +1855,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -1811,6 +1901,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -1855,6 +1947,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -1899,6 +1993,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -1943,6 +2039,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -1987,6 +2085,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2031,6 +2131,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2075,6 +2177,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2119,6 +2223,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2163,6 +2269,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2207,6 +2315,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2251,6 +2361,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2295,6 +2407,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2339,6 +2453,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2383,6 +2499,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2427,6 +2545,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2471,6 +2591,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2515,6 +2637,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2559,6 +2683,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2603,6 +2729,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2647,6 +2775,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2691,6 +2821,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2735,6 +2867,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2779,6 +2913,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2823,6 +2959,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2867,6 +3005,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2911,6 +3051,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2955,6 +3097,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -2999,6 +3143,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -3043,6 +3189,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -3087,6 +3235,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -3131,6 +3281,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -3175,6 +3327,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -3219,6 +3373,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -3263,6 +3419,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -3307,6 +3465,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -3356,6 +3516,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3405,6 +3567,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3454,6 +3618,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3503,6 +3669,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3552,6 +3720,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3601,6 +3771,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3650,6 +3822,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3699,6 +3873,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3748,6 +3924,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3797,6 +3975,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3846,6 +4026,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3895,6 +4077,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3944,6 +4128,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -3993,6 +4179,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4042,6 +4230,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4091,6 +4281,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4140,6 +4332,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4189,6 +4383,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4238,6 +4434,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4287,6 +4485,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4336,6 +4536,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4385,6 +4587,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4434,6 +4638,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4483,6 +4689,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4532,6 +4740,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4581,6 +4791,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4630,6 +4842,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4679,6 +4893,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4728,6 +4944,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4777,6 +4995,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4826,6 +5046,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4875,6 +5097,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4924,6 +5148,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -4973,6 +5199,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -5022,6 +5250,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -5071,6 +5301,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -5120,6 +5352,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -5169,6 +5403,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -5218,6 +5454,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -5267,6 +5505,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -5317,6 +5557,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -5361,6 +5603,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -5400,6 +5644,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5439,6 +5685,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5478,6 +5726,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5517,6 +5767,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5556,6 +5808,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5595,6 +5849,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5634,6 +5890,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5673,6 +5931,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5712,6 +5972,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5756,6 +6018,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -5795,6 +6059,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5834,6 +6100,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5878,6 +6146,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -5917,6 +6187,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5956,6 +6228,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -5995,6 +6269,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6034,6 +6310,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6078,6 +6356,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -6117,6 +6397,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6156,6 +6438,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6195,6 +6479,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6234,6 +6520,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6283,6 +6571,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 3,
         "ok": true,
         "found": [
@@ -6322,6 +6612,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6361,6 +6653,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6400,6 +6694,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6439,6 +6735,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6478,6 +6776,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6522,6 +6822,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -6561,6 +6863,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6600,6 +6904,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6639,6 +6945,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6683,6 +6991,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "cache",
         "probes": 2,
         "ok": true,
         "found": [
@@ -6722,6 +7032,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6761,6 +7073,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6800,6 +7114,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6839,6 +7155,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 1,
         "ok": true,
         "found": [
@@ -6888,6 +7206,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "cache",
         "probes": 3,
         "ok": true,
         "found": [
@@ -6932,6 +7252,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -6971,6 +7293,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7010,6 +7334,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7049,6 +7375,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7088,6 +7416,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7127,6 +7457,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7171,6 +7503,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -7210,6 +7544,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7249,6 +7585,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7288,6 +7626,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7327,6 +7667,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7371,6 +7713,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -7410,6 +7754,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7454,6 +7800,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -7498,6 +7846,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -7537,6 +7887,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7576,6 +7928,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7620,6 +7974,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 2,
         "ok": true,
         "found": [
@@ -7659,6 +8015,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7698,6 +8056,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7737,6 +8097,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7776,6 +8138,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7820,6 +8184,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -7859,6 +8225,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7898,6 +8266,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -7942,6 +8312,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -7981,6 +8353,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8030,6 +8404,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": true,
         "found": [
@@ -8069,6 +8445,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8108,6 +8486,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8157,6 +8537,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": true,
         "found": [
@@ -8196,6 +8578,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8240,6 +8624,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -8284,6 +8670,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -8323,6 +8711,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8362,6 +8752,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8401,6 +8793,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8440,6 +8834,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8489,6 +8885,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": true,
         "found": [
@@ -8528,6 +8926,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8567,6 +8967,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8606,6 +9008,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8655,6 +9059,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -8694,6 +9100,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8733,6 +9141,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8777,6 +9187,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "cache",
         "probes": 2,
         "ok": true,
         "found": [
@@ -8821,6 +9233,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -8860,6 +9274,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8904,6 +9320,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "cache",
         "probes": 2,
         "ok": true,
         "found": [
@@ -8943,6 +9361,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -8982,6 +9402,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9021,6 +9443,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9060,6 +9484,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9104,6 +9530,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -9143,6 +9571,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9187,6 +9617,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "cache",
         "probes": 2,
         "ok": true,
         "found": [
@@ -9226,6 +9658,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9265,6 +9699,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9304,6 +9740,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9343,6 +9781,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9382,6 +9822,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9421,6 +9863,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9460,6 +9904,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9509,6 +9955,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -9548,6 +9996,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9587,6 +10037,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9626,6 +10078,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9665,6 +10119,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9714,6 +10170,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -9763,6 +10221,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": true,
         "found": [
@@ -9802,6 +10262,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9841,6 +10303,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -9885,6 +10349,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -9929,6 +10395,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 2,
         "ok": true,
         "found": [
@@ -9978,6 +10446,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "cache",
         "probes": 3,
         "ok": true,
         "found": [
@@ -10017,6 +10487,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -10056,6 +10528,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -10095,6 +10569,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -10134,6 +10610,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -10173,6 +10651,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 1,
         "ok": true,
         "found": [
@@ -10223,6 +10703,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10265,6 +10747,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10307,6 +10791,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10349,6 +10835,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10391,6 +10879,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10433,6 +10923,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10475,6 +10967,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10517,6 +11011,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10559,6 +11055,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10601,6 +11099,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10643,6 +11143,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10685,6 +11187,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10727,6 +11231,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10769,6 +11275,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10811,6 +11319,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10853,6 +11363,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10895,6 +11407,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10937,6 +11451,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -10979,6 +11495,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11021,6 +11539,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11063,6 +11583,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11105,6 +11627,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11147,6 +11671,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11189,6 +11715,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11231,6 +11759,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11273,6 +11803,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11315,6 +11847,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11357,6 +11891,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11399,6 +11935,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11441,6 +11979,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11483,6 +12023,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11525,6 +12067,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11567,6 +12111,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11609,6 +12155,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11651,6 +12199,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11693,6 +12243,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11735,6 +12287,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11777,6 +12331,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11819,6 +12375,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11861,6 +12419,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "The feature stopped accepting requests immediately after a flag rollout. Service process is alive.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11903,6 +12463,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11945,6 +12507,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -11987,6 +12551,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12029,6 +12595,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12071,6 +12639,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12113,6 +12683,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12155,6 +12727,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12197,6 +12771,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12239,6 +12815,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12281,6 +12859,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12323,6 +12903,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12365,6 +12947,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12407,6 +12991,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12449,6 +13035,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12491,6 +13079,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12533,6 +13123,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12575,6 +13167,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12617,6 +13211,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12659,6 +13255,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12701,6 +13299,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12743,6 +13343,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12785,6 +13387,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12827,6 +13431,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12869,6 +13475,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12911,6 +13519,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12953,6 +13563,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -12995,6 +13607,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13037,6 +13651,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13079,6 +13695,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13121,6 +13739,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13163,6 +13783,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13205,6 +13827,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13247,6 +13871,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13289,6 +13915,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13331,6 +13959,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13373,6 +14003,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13415,6 +14047,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13457,6 +14091,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13499,6 +14135,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13541,6 +14179,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "A saved change is visible on the primary store but readers keep returning the older revision.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13583,6 +14223,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13625,6 +14267,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13667,6 +14311,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13709,6 +14355,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13751,6 +14399,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13793,6 +14443,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13835,6 +14487,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13877,6 +14531,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13919,6 +14575,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -13961,6 +14619,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14003,6 +14663,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14045,6 +14707,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14087,6 +14751,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14129,6 +14795,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14171,6 +14839,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14213,6 +14883,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14255,6 +14927,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14297,6 +14971,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14339,6 +15015,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14381,6 +15059,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14423,6 +15103,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14465,6 +15147,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14507,6 +15191,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14549,6 +15235,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14591,6 +15279,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14633,6 +15323,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14675,6 +15367,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14717,6 +15411,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14759,6 +15455,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14801,6 +15499,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14843,6 +15543,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14885,6 +15587,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14927,6 +15631,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -14969,6 +15675,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "config",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -15011,6 +15719,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "cache",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -15053,6 +15763,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -15095,6 +15807,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -15137,6 +15851,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -15179,6 +15895,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],
@@ -15221,6 +15939,8 @@
             "Fresh aggregate check"
           ]
         ],
+        "report": "Lookup latency rose sharply. An equality query reads every row.",
+        "first": "index",
         "probes": 3,
         "ok": false,
         "found": [],

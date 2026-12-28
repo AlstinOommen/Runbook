@@ -35,14 +35,25 @@ i{display:block;height:100%;background:var(--accent)}
 .summary{border-left:3px solid var(--accent);padding:10px 15px;background:white;margin:18px 0}
 #status{color:#983515;white-space:pre-wrap}
 @media(max-width:740px){main{grid-template-columns:minmax(0,1fr);gap:20px}header span{font-size:11px}td,th{padding:8px}.bar{gap:5px}}
-</style>
+
+    .scroll td:last-child{white-space:normal;min-width:110px}
+    .evidence{background:#fff;border:1px solid var(--line);padding:14px 18px;margin:14px 0}
+    .evidence b{color:var(--accent)}
+    details summary{cursor:pointer;font-weight:600;padding:8px 0}
+    textarea{white-space:pre-wrap;font:14px/1.5 "Segoe UI";resize:vertical}
+    .choice{display:inline-block;padding:4px 9px;margin:2px 5px 2px 0;background:#e5ebea;color:#163437;font:14px Consolas}
+    tr.active td{background:#fcead6;font-weight:bold}
+    [hidden]{display:none!important}
+    </style>
 <header><div><strong>Runbook</strong><span>Incident investigation</span></div></header>
 <main><form><label>Incident<select name="fault" ><option>cache</option><option>index</option><option>config</option><option>compound</option></select></label>
-<label>Probe order<select name="strategy" ><option>learned</option><option>fixed</option></select></label>
+<label>Diagnostic policy<select name="strategy"><option value="hybrid">Qwen + cross-check</option><option value="qwen">Qwen only</option><option>keywords</option><option>learned</option><option>fixed</option></select></label>
+<label>Incident report<textarea name="report" maxlength="400" placeholder="Leave blank for the selected fixture’s report."></textarea></label>
+<label>Probe budget<input type="number" name="budget" min="1" max="3" value="3" required></label>
 <label>Permission<select name="mode" ><option>repair</option><option>review</option></select></label>
 <label>Unavailable probe<select name="blocked" ><option>none</option><option>config</option><option>index</option><option>cache</option></select></label>
 <label>Telemetry seed<input name="seed" type="number" value="421" min="0" max="99999" required></label><button>Investigate</button><small>Blocking a probe leaves the aggregate health check available. Review mode forbids writes after fixture creation.</small></form>
-<section><h1>Can the service recover?</h1><p>Each run injects a fault into an isolated SQLite database. A diagnostic policy orders probes using noisy synthetic telemetry. Repairs require confirmation from a probe.</p><div id="status" role="alert"></div><article aria-live="polite"></article></section></main>
+<section><h1>Investigate an incident</h1><p>Write a report or use the fixture text. The model can propose a diagnostic probe. Only verified SQLite faults can trigger a repair.</p><div id="status" role="alert"></div><article aria-live="polite"></article><aside id='benchmark'></aside></section></main>
 <script>
 const form=document.querySelector("form"),out=document.querySelector("article"),msg=document.querySelector("#status")
 const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
@@ -53,9 +64,16 @@ function table(head,rows){
  return '<div class="scroll"><table><thead>'+row(head,"th")+'</thead><tbody>'+rows.map(a=>row(a,"td")).join("")+"</tbody></table></div>"
 }
 function bar(k,v){return '<div class="bar"><span>'+esc(k)+'</span><div><i style="width:'+pct(v)+'"></i></div><b>'+pct(v)+'</b></div>'}
+function inference(r){
+ if(!r.inference)return '<small>Baseline execution · no language model call</small>'
+ const {model,load_ms,calls}=r.inference
+ return '<div class="evidence"><b>'+esc(model)+'</b> · local CPU · '+calls.length+' model call(s)<br>Load '+load_ms+' ms · inference '+calls.reduce((n,c)=>n+c.ms,0)+' ms<details><summary>Constrained decisions</summary>'+
+ table(["Step","Choices","Output","Prompt tokens","Generated","Time"],calls.map((c,i)=>[i+1,c.options.length,c.choice,c.prompt_tokens,c.output_tokens,c.ms+" ms"]))+
+ '<small>Allowed outputs are restricted before sampling and checked again in Python. The executor owns all effects.</small></details></div>'
+}
 function render(r,a){
-return '<div class="summary"><strong>'+(r.ok?"Recovered":"Unresolved")+'</strong> · '+r.probes+(r.probes===1?' probe':' probes')+' attempted</div><h2>Execution trace</h2>'+table(["Step","Operation","Outcome","Evidence"],r.trace.map((v,i)=>[i+1,...v]))+
-'<h2>Initial model ranking</h2><p>Model scores appear for comparison under fixed order too.</p>'+Object.entries(r.scores).map(([k,v])=>bar(k,v)).join("")+
+return '<div class="evidence"><b>Report</b> · '+esc(r.report)+'</div>'+inference(r)+'<div class="summary"><strong>' +(r.ok?"Recovered":"Unresolved")+'</strong> · '+r.probes+(r.probes===1?' probe':' probes')+' attempted</div><h2>Execution trace</h2>'+table(["Step","Operation","Outcome","Evidence"],r.trace.map((v,i)=>[i+1,...v]))+
+'<h2>Independent telemetry model</h2><p>Hybrid overrides a proposal only when telemetry agrees with a unique keyword leader. Qwen receives the report and probe history, never the fixture label.</p>'+Object.entries(r.scores).map(([k,v])=>bar(k,v)).join("")+
 '<p>Input signals (config, cache, index) · '+r.signals.join(" / ")+'</p>'
 }
 async function update(event){
@@ -64,7 +82,7 @@ async function update(event){
  for(const el of form.elements)if(el.name)a[el.name]=el.type==="number"||el.dataset.int?Number(el.value):el.value
 
  for(const field of form.elements)field.disabled=true
- msg.textContent="Running…"
+ msg.textContent=["qwen","hybrid","guided"].includes(a.strategy)?"Running Qwen locally. Loading and inference can take several seconds…":"Running…"
  out.replaceChildren()
  try{
   const response=await fetch("/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(a)})
@@ -75,7 +93,20 @@ async function update(event){
  }catch(error){msg.textContent=error.message}
  finally{for(const field of form.elements)field.disabled=false}
 }
+function benchmark(b){
+        const names=["fixed","keywords","learned","qwen","hybrid"]
+        const matrix=names.map(k=>[k,b.correct.ordinary[k]+" / 12",b.correct.conflict[k]+" / 3",b.correct.ambiguous[k]+" / 3"])
+        return '<h2>One-probe benchmark</h2><p>Saved evaluation · 18 authored reports. The text policies see different evidence from the telemetry classifier.</p>'+
+        table(["Policy","Ordinary","Conflicting","Ambiguous"],matrix)+
+        '<details><summary>Inspect the reports and first choices</summary>'+
+        table(["Fault","Qwen","Hybrid","Report"],b.rows.map(v=>[v.fault,v.qwen,v.hybrid,v.report]))+'</details>'
+}
+fetch("/benchmark").then(response=>response.ok?response.json():null).then(b=>{
+ if(b)document.querySelector("#benchmark").innerHTML=benchmark(b)
+}).catch(()=>{document.querySelector("#benchmark").textContent="Stored benchmark unavailable."})
 form.onsubmit=update
 form.oninput=()=>{out.replaceChildren();msg.textContent="Run again to apply changes."}
-update()
+if(["qwen","hybrid","guided"].includes(form.elements.strategy.value)){
+ msg.textContent="Ready. Submit to start local inference."
+}else update()
 </script></html>

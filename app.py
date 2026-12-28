@@ -8,6 +8,7 @@ from pathlib import Path
 from wsgiref.simple_server import make_server
 
 import experiment
+from local_model import LocalError
 from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parent
@@ -35,6 +36,11 @@ def application(env, start):
         return respond("403 Forbidden", b"{}")
     if env["PATH_INFO"] == "/" and env["REQUEST_METHOD"] == "GET":
         return respond("200 OK", (ROOT / "index.html").read_bytes(), "text/html")
+    if env["PATH_INFO"] == "/benchmark" and env["REQUEST_METHOD"] == "GET":
+        path = ROOT / "llm_results.json"
+        if not path.is_file():
+            return respond("404 Not Found", b"{}")
+        return respond("200 OK", path.read_bytes())
     if env["PATH_INFO"] != "/run" or env["REQUEST_METHOD"] != "POST":
         return respond("404 Not Found", b"{}")
     try:
@@ -52,6 +58,10 @@ def application(env, start):
         with threadpool_limits(limits=1):
             result = experiment.run(**args)
         return respond("200 OK", json.dumps(result, allow_nan=False).encode())
+    except LocalError as exc:
+        return respond(
+            "503 Service Unavailable", json.dumps({"error": str(exc)}).encode()
+        )
     except (ValueError, TypeError, csv.Error, RecursionError) as exc:
         return respond(
             "400 Bad Request", json.dumps({"error": str(exc)[:150]}).encode()
