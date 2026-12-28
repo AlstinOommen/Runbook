@@ -1,5 +1,6 @@
 import sqlite3
 from contextlib import closing
+
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
@@ -138,14 +139,14 @@ def run(
         trace.append(
             ["verify", "healthy" if ok else "unresolved", "Fresh aggregate check"]
         )
-        return dict(
-            trace=trace,
-            probes=probes,
-            ok=ok,
-            found=found,
-            signals=symptoms.round(3).tolist(),
-            scores={k: round(float(v), 3) for k, v in scores.items()},
-        )
+        return {
+            "trace": trace,
+            "probes": probes,
+            "ok": ok,
+            "found": found,
+            "signals": symptoms.round(3).tolist(),
+            "scores": {k: round(float(v), 3) for k, v in scores.items()},
+        }
 
 
 def evaluate():
@@ -160,9 +161,9 @@ def evaluate():
             for k in TOOLS
             for s in range(400, 440)
         ]
-        report[key] = dict(
-            success=sum(r["ok"] for r in rows) / len(rows),
-            mean_probes=float(np.mean([r["probes"] for r in rows])),
-            raw=rows,
-        )
+        report[key] = {
+            "success": sum(r["ok"] for r in rows) / len(rows),
+            "mean_probes": float(np.mean([r["probes"] for r in rows])),
+            "raw": rows,
+        }
     return report
