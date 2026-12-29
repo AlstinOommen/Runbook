@@ -1,5 +1,6 @@
 """Interactive incidents for the single-threaded local console."""
 
+import base64
 import secrets
 import sqlite3
 from contextlib import nullcontext
@@ -13,6 +14,8 @@ class Incident:
         self.db = sqlite3.connect(":memory:")
         ex.setup(self.db, fault)
         self.db.commit()
+        self.sql = []
+        self.db.set_trace_callback(self.sql.append)
         self.strategy = strategy
         self.seed, self.budget, self.blocked = seed, budget, blocked
         self.report = report.strip() or ex.REPORTS[fault]
@@ -123,6 +126,11 @@ class Incident:
             "phase": self.phase,
             "tool": self.tool,
             "values": self.read(),
+            "sql": list(self.sql),
+            "pending": self.db.in_transaction,
+            "database": base64.b64encode(self.db.serialize()).decode("ascii")
+            if hasattr(self.db, "serialize") and not self.db.in_transaction
+            else None,
             "trace": self.trace,
             "scores": self.scores,
             "remaining": self.order,

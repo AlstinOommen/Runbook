@@ -1,3 +1,5 @@
+import base64
+import sqlite3
 import unittest
 
 import interactive as ui
@@ -19,6 +21,20 @@ class OperatorTest(unittest.TestCase):
         self.assertEqual(self.advance("stage")["values"]["cache"], "current")
         self.assertTrue(ui.sessions[self.token].db.in_transaction)
         self.assertEqual(self.advance("rollback")["values"]["cache"], "old")
+
+    def test_sqlite_export(self):
+        self.start()
+        self.advance("cache")
+        pending = self.advance("stage")
+        self.assertTrue(pending["pending"])
+        self.assertIsNone(pending["database"])
+        final = self.advance("commit")
+        self.assertIn("COMMIT", final["sql"])
+        if hasattr(sqlite3.Connection, "deserialize"):
+            db = sqlite3.connect(":memory:")
+            self.addCleanup(db.close)
+            db.deserialize(base64.b64decode(final["database"]))
+            self.assertEqual(db.execute("SELECT v FROM cache").fetchone(), ("current",))
 
     def test_compound(self):
         self.start(fault="compound")

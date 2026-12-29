@@ -76,6 +76,12 @@ table{width:100%;text-align:left;font-size:15px}
 @media(max-height:740px) and (min-width:761px){main{padding:11px 0}nav{height:52px}.faults{margin:6px 0 12px}.map{padding:10px 24px 14px}.wires{height:30px}.node{padding:8px}.command{padding:13px 18px}h1{margin-bottom:12px}.figure{height:54px}}
 @media(max-width:760px){.sub{display:none}nav{gap:6px;height:54px}button,select{font-size:15px;padding:7px}.brand{font-size:20px}.faults{grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 14px}.faults button{padding:9px 3px}.top{gap:4px}.map{padding:10px 7px 14px}.nodes{gap:3%}.node{padding:7px 2px}.node strong{font-size:15px}.node small{font-size:14px}.figure{height:42px}.wires{height:26px}.command{flex-direction:column;align-items:stretch;padding:14px;gap:10px}.actions button{padding:10px 6px;flex:1}main{padding:12px 0}.hub{font-size:15px}footer{flex-wrap:wrap}#title{font-size:19px}.node.focus{outline-offset:1px}h1{font-size:22px}#trail{font-size:14px}.top b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sql{background:#f2f4f6;border-radius:8px;padding:12px 16px;max-height:40vh;overflow:auto}
+#sql div{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}
+#sql .write{font-weight:bold;color:#953e21}
+#proof{color:var(--blue);background:white}
+#dbfile{color:var(--blue)}
+footer span{flex:1}
 </style>
 <header><nav><svg width="29" height="32" viewBox="0 0 29 32" aria-hidden="true"><path fill="#223c55" d="M1 3Q1 1 4 1H27V30H4Q1 30 1 27Z"/><path d="M7 1V30M12 9H23M12 14H19" stroke="white" stroke-width="1.6"/><path fill="#c8804d" d="M16 21h6v11l-3-2-3 2Z"/></svg><span class="brand">Runbook</span><span class="sub">Incident simulator</span>
 <button id="settings" class="push">Settings</button><button id="reset">Restart</button></nav></header>
@@ -91,7 +97,7 @@ table{width:100%;text-align:left;font-size:15px}
 </div>
 <div class="command"><div aria-live="polite"><div id="title"></div><p id="hint"></p></div><div id="buttons" class="actions"></div></div>
 </div>
-<footer><span id="trail"></span><button id="details">Evidence &amp; history ↗</button></footer><p id="message" role="alert"></p>
+<footer><span id="trail"></span><button id="proof">Inspect SQL</button><button id="details">Evidence &amp; history ↗</button></footer><p id="message" role="alert"></p>
 </main>
 <dialog id="configDialog"><div class="row"><h2>Investigation settings</h2><button class="push" data-close>Close</button></div>
 <form id="options">
@@ -101,6 +107,10 @@ table{width:100%;text-align:left;font-size:15px}
 <label for="custom">Report for the agent</label><textarea rows="3" maxlength="400" id="custom" name="report" placeholder="Leave blank for the selected fault's report"></textarea>
 <p>Logistic regression uses simulated measurements. Qwen and keywords read the report. Starting over discards pending changes.</p><br>
 <button class="primary">Apply and restart</button> <button type="button" id="defaults">Restore defaults</button></form></dialog>
+<dialog id="inspect"><div class="row"><h2>SQLite trace</h2><button class="push" data-close>Close</button></div>
+<p id="transaction"></p><label><input type="checkbox" id="reads"> Include all diagnostic reads</label><div id="sql"></div>
+<p id="readback"></p><a id="dbfile">Download database</a>
+<details><summary>How to check this independently</summary><p>Open the downloaded file with a SQLite viewer and inspect the cache and items tables. In the terminal, use Python 3.12 to open the file with <code>python -m sqlite3 incident.db</code>.</p></details></dialog>
 <dialog id="history"><div class="row"><h2>Investigation history</h2><button class="push" data-close>Close</button></div><div id="log"></div><details><summary>Saved results · 18 reports</summary><div id="bench"></div></details></dialog>
 <script>
 const $=id=>document.getElementById(id)
@@ -128,6 +138,7 @@ function draw(){
  const {phase:p,tool:t,values:vs,trace,remaining}=r
  const ready=p==='ready',used=3-remaining.length
  $('report').textContent=settings.report.trim()||issues[fault][1]
+ $('proof').textContent='Inspect SQL · '+r.sql.length
  $('agent').textContent=busy?'Investigating…':used+' of '+settings.budget+' checks used'
  $('nodes').innerHTML=tools.map(k=>{
   const v=vs[k],active=t===k
@@ -183,6 +194,7 @@ async function run(action){
  finally{
   busy=false
   document.querySelectorAll('main button,nav button,select').forEach(b=>b.disabled=false)
+  $('proof').disabled=!r
   if(r)draw()
   else{$('agent').textContent='Restart required';$('nodes').replaceChildren();$('buttons').replaceChildren();$('hint').textContent='';$('title').textContent='No active incident';$('details').disabled=true}
  }
@@ -207,6 +219,22 @@ $('options').onsubmit=e=>{
 }
 $('defaults').onclick=()=>{$('options').reset();$('strategy').value='learned';$('options').requestSubmit()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+$('proof').onclick=()=>{
+ $('transaction').textContent=r.pending?'Transaction open. Changes can still be undone.':'No open transaction. These are the saved values.'
+ const write=/^(BEGIN|UPDATE|COMMIT|ROLLBACK|CREATE)/i
+ $('reads').checked=!r.sql.some(q=>write.test(q))
+ $('reads').onchange=()=>{
+   $('sql').innerHTML=r.sql.map((q,i)=>!$('reads').checked&&!write.test(q)?'':'<div class="'+(write.test(q)?'write':'')+'">'+(i+1)+'   '+esc(q)+'</div>').join('')||'No writes yet.'
+   $('sql').scrollTop=$('sql').scrollHeight
+ }
+ $('reads').onchange()
+ $('readback').textContent='Source '+r.values.source+' · Cache '+r.values.cache+' · Flag '+r.values.config+' · '+r.values.index
+ $('dbfile').hidden=!r.database
+ $('dbfile').href='data:application/octet-stream;base64,'+r.database
+ $('dbfile').download='incident.db'
+ $('inspect').showModal()
+ $('sql').scrollTop=$('sql').scrollHeight
+}
 $('details').onclick=()=>{
  $('log').innerHTML=`<p>${esc(r.report)}</p><ol>${r.trace.map(row=>'<li>'+row.map(esc).join(' · ')+'</li>').join('')}</ol>
  <b>Telemetry classifier scores</b><p>${tools.map(k=>names[k]+' '+(100*r.scores[k]).toFixed(1)+'%').join(' · ')}</p>

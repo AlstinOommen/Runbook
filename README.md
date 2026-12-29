@@ -21,6 +21,20 @@ Select **Stale cache**. The operator sees the fault in the diagram. The agent on
 
 Choose **Read only** after diagnosis to decline the repair. **Evidence & history** shows database observations and the agent's decisions. **Settings** controls the report, probe budget, blocked check and telemetry seed.
 
+### Check the repair outside the dashboard
+
+Open **Inspect SQL** after a rollback or commit. The statements come from SQLite's trace callback. Select **Include all diagnostic reads** to see the queries around the write. Once the transaction closes, **Download database** saves an SQLite snapshot on Python builds with serialization support.
+
+![SQLite trace showing the actual update and rollback](docs/sql.png)
+
+Open the download with `python -m sqlite3 incident.db` in Python 3.12 and run this query.
+
+```sql
+SELECT items.v AS source, cache.v AS cached FROM items CROSS JOIN cache;
+```
+
+For a stale cache, a rollback leaves the pair `current, old`. Committing the repair leaves `current, current`. See [transaction control](interactive.py) and [the permitted repairs](experiment.py).
+
 ## What can the agent do?
 
 The agent can request three checks. Each check has a corresponding repair that the application defines in advance.
