@@ -97,15 +97,16 @@ article>p{border-left:2px solid #648391;padding-left:12px;margin:15px 0}
 .bar div{background:#2c3d4b}.bar i{background:#89b4d2}th{background:#23333f}td{color:#cadddf}
 @media(max-width:780px){main{width:100%;grid-template-columns:minmax(0,1fr)}section{padding:15px}form{padding:14px}form h3{grid-column:1/-1}.log li{grid-template-columns:30px 1fr 1fr}.log li span:last-child{grid-column:2/-1}.plot{padding:10px}.big{font-size:18px}}
 
+.proof{padding:12px 16px;background:#091219;border-left:3px solid #60cfb6;margin:14px 0}.proof div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 15px;padding-top:6px}.proof code{color:#93dfce;overflow-wrap:anywhere}
 </style>
 <header><div><b><svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 14H8L11 5L16 21L20 11H26" stroke="var(--accent)" fill="none" stroke-width="2.6"/></svg>Runbook</b><span>SQLite incident console</span><button id="reset" type="button">Reset</button></div></header>
 <main><form><h3>Scenario</h3><label>Incident<select name="fault" ><option>cache</option><option>index</option><option>config</option><option>compound</option></select></label>
 <label>Diagnostic policy<select name="strategy"><option value="hybrid">Qwen + cross-check</option><option value="qwen">Qwen only</option><option>keywords</option><option>learned</option><option>fixed</option></select></label>
 <label>Incident report<textarea name="report" maxlength="400" placeholder="Leave blank for the selected fixture’s report."></textarea></label>
 <label>Probe budget<output></output><input name="budget" type="range" min="1" max="3" value="3" data-unit="" data-values=""><span class="ticks"><span>1</span><span>3</span></span></label>
-<label>Permission<select name="mode" ><option>repair</option><option>review</option></select></label>
+<label>Write policy<select name="mode" ><option value="repair">Commit verified repair</option><option value="review">Read only</option><option value="rollback">Fail before commit</option></select></label>
 <label>Unavailable probe<select name="blocked" ><option>none</option><option>config</option><option>index</option><option>cache</option></select></label>
-<label>Telemetry seed<output></output><input name="seed" type="range" min="0" max="999" value="421" data-unit="" data-values=""><span class="ticks"><span>0</span><span>999</span></span></label><button>Run Qwen investigation</button><small>The seed varies the simulated signals. Review mode forbids repairs.</small></form>
+<label>Telemetry seed<output></output><input name="seed" type="range" min="0" max="999" value="421" data-unit="" data-values=""><span class="ticks"><span>0</span><span>999</span></span></label><button>Run Qwen investigation</button><small>Try Fail before commit. Compare the tentative change with the final database read.</small></form>
 <section><h1>Incident investigation</h1><p id="intro">Choose a fault to create in a practice database. Let the system investigate, then see whether it can prove the repair worked.</p><details class="help"><summary>First time? Try this example</summary><p>Keep cache selected and click Run Qwen investigation. Press Play. The model suggests a check, the program compares the stored values, then verifies the repair. Now block cache and repeat. Can it still prove the problem was fixed?</p><p>Config checks a setting. Cache checks an out-of-date copy. Index checks a database lookup shortcut. A probe is one check. The budget limits checks. A seed varies simulated measurements. Review mode blocks changes. Dragging the timeline replays events without changing the database.</p></details><div id="status" role="status"></div>
 <div class="player" id="player" hidden><button type="button" id="play">Play</button><input aria-label="Replay step" id="step" type="range" min="0"><output id="position"></output></div>
 <article></article><aside id="benchmark" hidden></aside></section></main>
@@ -324,9 +325,9 @@ function render(r, a, n) {
     row = log.at(-1)
   const stage = n === 0 ? "Ready" : n === r.trace.length ? r.ok ? "Recovered" : "Unresolved" : row[0] + " · " + row[1]
   const views = ["config", "cache", "index"].map(k => {
-    const event = log.findLast(v => v[0] === k || v[0] === "repair" && v[1] === k)
-    const label = event ? event[0] === "repair" ? "repaired" : event[1] : n===r.trace.length?"not needed":"waiting"
-    const color = ["waiting","not needed"].includes(label) ? "#26333e" : label === "confirmed" || label === "unavailable" ? "#573b23" :
+    const event = log.findLast(v => v[0] === k || ["repair","rollback"].includes(v[0]) && v[1] === k)
+    const label = event ? event[0]==="rollback"?"rolled back":event[0] === "repair" ? "repaired" : event[1] : n===r.trace.length?"not needed":"waiting"
+    const color = ["waiting","not needed"].includes(label) ? "#26333e" : label === "rolled back" || label === "confirmed" || label === "unavailable" ? "#573b23" :
       "#17453e"
     return '<div style="background:' + color + ';padding:12px 5px;text-align:center"><b>' + k +
       '</b><br><span style="font:13px var(--mono)">' + label + '</span></div>'
@@ -337,7 +338,13 @@ function render(r, a, n) {
     '</div><p style="margin-bottom:0">' + esc(row ? row[2] : "Press Play or drag to inspect the decisions.") +
     '</p></div>' +
     '<p style="overflow-wrap:anywhere"><b>Report</b> · ' + esc(r.report) + '</p>' +
-    '<h2>Event log</h2><ol class="log">'+log.map(([op,result,note],i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(op)+'</b><em>'+esc(result)+'</em><span>'+esc(note)+'</span></li>').join('')+
+    r.evidence.filter(x=>x.at<=n).map(x=>{
+        const done=n>x.at && x.after!==undefined
+        return '<div class="proof"><h3>SQLite · '+esc(x.tool)+'</h3>'+
+          (done?[["Before",x.before],["Inside transaction",x.proposed],[r.trace[x.at][0]==="rollback"?"After rollback":"After commit",x.after]]:[["Observed",x.before]])
+          .map(([key,v])=>'<div><span>'+key+'</span><code>'+esc(v)+'</code></div>').join("")+'</div>'
+      }).join("")+
+      '<h2>Event log</h2><ol class="log">'+log.map(([op,result,note],i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(op)+'</b><em>'+esc(result)+'</em><span>'+esc(note)+'</span></li>').join('')+
     '</ol>'+(!log.length?'<p>No events yet. Press Play to start.</p>':'')+
     '<h2>Telemetry ranking</h2>' + Object.entries(r.scores).map(([k, v]) => bar(k, v)).join("") +
     '<small>Initial signals in config, cache, index order · ' + r.signals.join(" / ") +

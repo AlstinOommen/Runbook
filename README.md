@@ -1,8 +1,24 @@
 # Runbook
 
-Runbook injects a fault into an isolated SQLite database. A local language model can propose what to inspect. Python checks permissions, applies a permitted repair and tests the database again.
+## A repair can pass its check and still disappear
 
-[Run locally](#run-locally) · [Experiment](llm_results.json) · [Tests](test_experiment.py)
+A read returns `old` after the primary store has already changed to `current`. Runbook asks a local Qwen model or a telemetry classifier which diagnostic to try, then checks the answer against a real, disposable SQLite database.
+
+## Reproduce a failed write
+
+Select **cache** and **Fail before commit**. The agent can still diagnose the fault and run a repair. The database tells three different stories.
+
+```text
+Before               cache = old      source = current
+Inside transaction   cache = current  source = current
+After rollback       cache = old      source = current
+```
+
+The final health check fails. Switch to **Commit verified repair** and repeat. The change now survives the transaction. Each run begins with a fresh injected fault. Choose **Read only** to stop before the write.
+
+![Actual SQLite cache values before, during and after a forced rollback](docs/demo.png)
+
+## Which probe did the agent choose first?
 
 ![First probe correctness for five policies across 18 authored reports](docs/results.png)
 
@@ -21,10 +37,6 @@ python -m venv .venv
 ```
 
 For later runs, double-click **Launch.cmd**. The app listens only on [localhost](http://127.0.0.1:8714/). The process fits the small models at startup. Stop with Ctrl+C. If the usual port is occupied, use the alternate address printed in the terminal. Opening index.html directly skips the Python service.
-
-Run cache with seed 421, block cache and repeat. Clear the block, switch to compound, then compare repair and review modes. Inspect the action trace and fresh verification.
-
-![Cache incident replay showing the probe, SQLite repair and final health check](docs/demo.png)
 
 ## Report-driven diagnosis
 
@@ -90,10 +102,12 @@ To reproduce the saved [results](results.json), run the following commands in th
 .\.venv\Scripts\python.exe -X utf8 app.py evaluate | Set-Content -Encoding utf8 rerun.json
 ```
 
-[experiment.py](experiment.py) contains the training, inference and evaluation paths. [app.py](app.py) serves [index.html](index.html) and accepts local JSON requests to `/run`. The [tests](test_experiment.py) exercise the domain logic. NumPy handles numerical arrays, scikit-learn fits the estimators, SciPy provides numerical routines and threadpoolctl bounds numerical concurrency. Joblib is pinned for scikit-learn.
+Follow investigate in [experiment.py](experiment.py). The fixture is committed before an explicit BEGIN. The check runs inside the transaction, then a commit or rollback is followed by a fresh read. The snapshot is replay evidence for the operator and is kept out of the model prompt. [test_workflow.py](test_workflow.py) checks both data updates and index creation.
+
+[app.py](app.py) serves the [interface](index.html). NumPy and SciPy support the numerical work. Scikit-learn supplies the estimators, Joblib is a pinned dependency and threadpoolctl limits CPU threads.
 
 To rebuild the [figure](docs/plot.py) from the saved results, run `.\.venv\Scripts\python.exe -m pip install matplotlib==3.8.4` followed by `.\.venv\Scripts\python.exe docs/plot.py`.
 
-## Limitations
+## What the simulator cannot establish
 
 Scores come from a simulator informed by the injected fault. Repair operations affect only local fixtures. A successful query-plan change does not prove lower latency. There is no shell, background worker or persistent incident history. Review added a compound-fault replan and checks for denied writes and idempotent index restoration.

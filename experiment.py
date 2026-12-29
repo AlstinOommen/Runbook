@@ -95,7 +95,7 @@ def run(
     if (
         fault not in (*TOOLS, "compound")
         or blocked not in (*TOOLS, "none")
-        or mode not in ("repair", "review")
+        or mode not in ("repair", "review", "rollback")
         or strategy not in ("learned", "fixed", "qwen", "keywords", "hybrid")
         or not 1 <= budget <= 3
         or len(report) > 400
@@ -134,8 +134,24 @@ def investigate(fault, seed, blocked, mode, strategy, report, budget, choose):
             order.sort(key=lambda k: -votes[k])
     trace = []
     found = []
+    evidence = []
     with closing(sqlite3.connect(":memory:")) as db:
         setup(db, fault)
+        db.commit()  # A failed repair must preserve the injected incident.
+
+        def observe(tool):
+            if tool == "config":
+                return "enabled = " + str(
+                    db.execute("SELECT enabled FROM cfg").fetchone()[0]
+                )
+            if tool == "cache":
+                cached, source = db.execute(
+                    "SELECT cache.v, items.v FROM cache, items WHERE items.k=1"
+                ).fetchone()
+                return f"cache = {cached}, source = {source}"
+            return db.execute(
+                "EXPLAIN QUERY PLAN SELECT v FROM items WHERE k=1"
+            ).fetchone()[-1]
 
         def healthy():
             return not any(broken(db, k) for k in TOOLS)
@@ -189,11 +205,31 @@ def investigate(fault, seed, blocked, mode, strategy, report, budget, choose):
                     }[tool],
                 ]
             )
+            snapshot = {"tool": tool, "at": len(trace), "before": observe(tool)}
+            evidence.append(snapshot)
             if mode == "review":
                 trace.append(["policy", "denied", "Writes require repair mode"])
                 break
-            with db:
-                repair(db, tool, mode == "repair")
+            # Explicit BEGIN also covers CREATE INDEX, which need not start a transaction.
+            db.execute("BEGIN")
+            repair(db, tool, mode in ("repair", "rollback"))
+            snapshot["proposed"] = observe(tool)
+            verified = not broken(db, tool)
+            if not verified or mode == "rollback":
+                db.rollback()
+                snapshot["after"] = observe(tool)
+                trace.append(
+                    [
+                        "rollback",
+                        tool,
+                        "Injected pre-commit failure"
+                        if verified
+                        else "Probe still failing",
+                    ]
+                )
+                break
+            db.commit()
+            snapshot["after"] = observe(tool)
             trace.append(["repair", tool, "Committed to isolated database"])
             if healthy():
                 break
@@ -216,6 +252,7 @@ def investigate(fault, seed, blocked, mode, strategy, report, budget, choose):
             ["verify", "healthy" if ok else "unresolved", "Fresh aggregate check"]
         )
         return {
+            "evidence": evidence,
             "trace": trace,
             "report": report,
             "first": next(row[0] for row in trace if row[0] in TOOLS),
@@ -239,6 +276,8 @@ def evaluate():
             for k in TOOLS
             for s in range(400, 440)
         ]
+        for row in rows:
+            row.pop("evidence")  # Keep the historical benchmark schema.
         report[key] = {
             "success": sum(r["ok"] for r in rows) / len(rows),
             "mean_probes": float(np.mean([r["probes"] for r in rows])),
