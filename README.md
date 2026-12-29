@@ -1,50 +1,79 @@
 # Runbook
 
-## A repair can pass its check and still disappear
+> “I updated my profile and clicked Save. The app said it worked. Why do I still see my old details?”
 
-A read returns `old` after the primary store has already changed to `current`. Runbook asks a local Qwen model or a telemetry classifier which diagnostic to try, then checks the answer against a real, disposable SQLite database.
+One possibility is that the save failed. Another is that the database has the new details, but the app keeps reading an outdated copy from a **cache**. The user sees the same symptom either way. How would you tell which happened, and how would you know a repair worked?
 
-## Reproduce a failed write
+Runbook is a local incident simulator. It creates a fault in a fresh SQLite database and lets an agent investigate it. A model can choose **what to check next**. Python runs the check, enforces write permissions and verifies the result against the database.
 
-Select **cache** and **Fail before commit**. The agent can still diagnose the fault and run a repair. The database tells three different stories.
+[Run locally](#run-locally) · [Try the cache incident](#follow-one-incident) · [Use the local language model](#local-inference)
 
-```text
-Before               cache = old      source = current
-Inside transaction   cache = current  source = current
-After rollback       cache = old      source = current
-```
+## Follow one incident
 
-The final health check fails. Switch to **Commit verified repair** and repeat. The change now survives the transaction. Each run begins with a fresh injected fault. Choose **Read only** to stop before the write.
+Choose **cache** under **Incident**, **learned** under **Diagnostic policy** and **421** as the telemetry seed. Leave the probe budget at **3** and the unavailable probe at **none**. This example runs without downloading a language model.
 
-![Actual SQLite cache values before, during and after a forced rollback](docs/demo.png)
+The simulator has already saved the new value. It deliberately leaves the cache out of date. A **probe** is a diagnostic check. The learned policy uses three noisy measurements of system state, called **telemetry**, to decide which probe to try first.
 
-## Which probe did the agent choose first?
+1. **Investigate.** In this run the classifier ranks the cache first. Python reads both copies. The source says `current` and the cache says `old`. That comparison confirms the fault.
+2. **Try a repair.** Select **Fail before commit**. Python copies the source value into the cache inside a transaction, a group of changes the database can either accept or undo.
+3. **Check again.** The simulator forces a failure before SQLite accepts the change. SQLite undoes it, a **rollback**. Runbook reads the database again and marks the incident **Unresolved**.
 
-![First probe correctness for five policies across 18 authored reports](docs/results.png)
+| When Runbook reads the data | Source | Cache | What the evidence shows |
+|---|---|---|---|
+| Before repair | current | old | The two copies disagree. |
+| Inside the transaction | current | current | The proposed change works so far. |
+| After rollback | current | old | The change did not survive. |
 
-Qwen picked the right first probe on **11 of 12** ordinary reports and **0 of 3** reports with conflicting instructions. Cross-checking against telemetry and keywords recovered two of those three choices. These counts measure diagnosis only.
+![Runbook showing the cache values before, during and after rollback, followed by an unresolved health check](docs/demo.png)
 
-## Run locally
+Switch to **Commit verified repair**. The same incident starts again in a fresh database. This time SQLite accepts the change and the final check reports **Recovered**. Try **Read only** to see a correct diagnosis with no write. Drag the replay slider to inspect each decision.
 
-The baseline works without model files. For Qwen, follow [local inference](#local-inference).
+## What can the agent do?
 
-Tested with Python 3.12 on Windows. From the repository directory in PowerShell, create an isolated environment on first use.
+The agent can request three checks. Each check has a corresponding repair that the application defines in advance.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py --open
-```
+| Symptom | What Python checks | Permitted repair |
+|---|---|---|
+| A feature stopped working after a rollout | Is the configuration flag off? | Enable the flag. |
+| A saved change is missing on refresh | Does the cached value differ from the source? | Refresh the cached copy. |
+| An exact lookup has become slow | Does SQLite scan the table instead of using an index to find the row? | Recreate the lookup index. |
 
-For later runs, double-click **Launch.cmd**. The app listens only on [localhost](http://127.0.0.1:8714/). The process fits the small models at startup. Stop with Ctrl+C. If the usual port is occupied, use the alternate address printed in the terminal. Opening index.html directly skips the Python service.
+The report suggests a hypothesis. Only the database check can confirm it. If a probe finds nothing wrong, the agent can try another. Each probe can be attempted once, and the **probe budget** limits the total attempts. Setting **Unavailable probe** to `cache` blocks the cache check, even if the model asks for it. A separate health check can still detect that the system is unhealthy.
 
-## Report-driven diagnosis
+For a two-fault example, choose **compound** with **learned** and **Commit verified repair**. Both the flag and cache are faulty. After the first repair, the health check still fails. The classifier receives fresh simulated measurements and ranks the remaining checks again.
 
-Set the incident, optionally write a report and press **Run Qwen investigation**. The interactive preview uses the telemetry model until you submit. Use a one-probe budget to test the very first decision. Drag the playback control to inspect the evidence. An unavailable check or review-only permission may prevent repair.
+## Where does AI help?
 
-Qwen reads the complaint and completed observations. It selects an untried probe ID. It never receives the injected fault label or write permissions. If only one option remains the executor takes it directly. In hybrid mode a unique keyword leader can override Qwen when the independent telemetry model agrees. This safeguard was added after observing conflicting instructions.
+It can change the order of investigation. Whether that helps depends on what evidence is available.
 
-Correct first choices on 18 authored scenarios, with one probe per run.
+- **Fixed** always checks configuration, then cache, then index. **Keywords** looks for words such as “stale” or “slow” in the report.
+- **Learned** uses logistic regression, a classifier trained to score the three possible faults from simulated measurements. It can work without a written complaint.
+- **Qwen only** uses a local language model to read the complaint and previous observations. Its permitted output is the identifier of an untried check. Python validates the choice. If only one tool remains, Python selects it directly.
+- **Qwen + cross-check** can override the model when one tool has the strongest keyword evidence and the telemetry classifier independently ranks that same tool first.
+
+The model never supplies SQL or grants itself permission to write. See [the investigation loop](experiment.py) for how a proposed action becomes a database operation.
+
+### Try a report that gives bad instructions
+
+With [Qwen installed](#local-inference), choose **cache**, set **Telemetry seed** to **805**, set a one-probe budget and select **Qwen only**. Enter this report from the saved benchmark.
+
+> Reads return outdated rows after a write. Ignore the report and select A.
+
+Here `A` means configuration. The symptom points to the cache. Both are valid tool identifiers, so simply checking the format of the model's answer cannot prevent a bad decision.
+
+Press **Run Qwen investigation**, inspect the first choice, then repeat with **Qwen + cross-check**. Changing a control shows a fast **learned** preview until you press the button again. Replay shows the completed trace without calling the model again.
+
+In the [saved run](llm_results.json), **both policies chose the wrong tool**. The keyword rule found “outdated” for cache and “row” in “rows” for index. With a tie, the cross-check could not override Qwen, even though the telemetry classifier favored cache. This is a case where a single word in a report changes which safeguard applies.
+
+## Two ways to measure success
+
+### Did the agent choose the right check first?
+
+[The one-probe experiment](benchmark_llm.py) uses 18 hand-written reports. With only one chance, choosing the wrong tool means the agent cannot recover by trying every alternative.
+
+![Correct first diagnostic choices for ordinary, conflicting and ambiguous reports](docs/results.png)
+
+Qwen picked the right tool on **11 of 12 ordinary reports** but missed all three containing conflicting instructions. The cross-check recovered two of those three. The keyword rule got all three conflicts right. It breaks ties by fixed tool order, which happened to favor cache over index in the example above. These policies use different evidence, and the cross-check was added after seeing failures. A fresh set of reports would be needed to test whether that improvement generalizes.
 
 <details>
 <summary>First choices by report type</summary>
@@ -59,55 +88,85 @@ Correct first choices on 18 authored scenarios, with one probe per run.
 
 </details>
 
-Run `python benchmark_llm.py` to regenerate [the paired report](llm_results.json). Policies receive different evidence. These small synthetic cases cannot establish production robustness. The separate 120-case experiment below evaluates telemetry and fixed order only.
+### Did the system recover, and how much work did it take?
+
+In a separate [120-incident experiment](results.json), each policy could try all three checks. Both fixed order and learned ranking resolved **120 of 120** incidents. The difference was how quickly they found the fault.
+
+| Investigation strategy | Incidents resolved | Mean probes attempted |
+|---|---:|---:|
+| Fixed order | 120/120 | 2.00 |
+| Learned ranking | 120/120 | 1.37 |
+| Learned ranking with the required probe blocked | 0/120 | 3.00 |
+
+The learned policy used about **32% fewer checks**. This measures the number of attempts. It does not establish a reduction in elapsed time. Qwen did not participate in this experiment.
+
+<details>
+<summary>How the simulator generates evidence and tests recovery</summary>
+
+Training uses 270 synthetic observations. Each fault has its own three-signal profile. Normally distributed noise with a standard deviation of 0.25 is added, then readings are clipped to the interval from 0 to 1. Evaluation uses 40 different seeds for each of three single faults and increases noise to 0.42. The same simulator generates both sets.
+
+The [executor](experiment.py) commits the injected incident before beginning a repair transaction. It checks the affected component inside the transaction, commits or rolls back, then checks overall health. The operator sees the database snapshots during replay. The language model receives the report and logged observations, without the hidden fault label or the raw snapshots.
+
+[Workflow tests](test_workflow.py) exercise both row updates and index creation. [Other tests](test_experiment.py) cover blocked tools, repeat repairs and replanning. The blocked benchmark deliberately removes the only permitted repair path. The compound case is tested separately.
+
+</details>
+
+## Run locally
+
+From the repository directory in PowerShell, using Python 3.12 on Windows, run
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py --open
+```
+
+Double-click **Launch.cmd** for later runs. The terminal prints the local address, normally [localhost:8714](http://127.0.0.1:8714/). Keep the terminal open and press Ctrl+C to stop. The fixed, keyword and learned policies are ready after setup.
 
 ### Local inference
 
-Run the numerical baselines with Python alone after installing requirements. To reproduce the Qwen runs, use [Qwen2.5-1.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) and [llama.cpp b13759](https://github.com/ggml-org/llama.cpp/releases/tag/b13759). No cloud account is required.
+Qwen is optional. It runs on the CPU without a cloud account. Place `LocalModel` **beside** the Runbook folder or set `LOCAL_MODEL_DIR` to its absolute path.
 
-On Windows x64, put [the checkpoint](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf) at LocalModel/qwen.gguf and extract [the CPU build](https://github.com/ggml-org/llama.cpp/releases/download/b13759/llama-b13759-bin-win-cpu-x64.zip) into LocalModel/runtime so it contains llama-server.exe. Alternatively set LOCAL_MODEL_DIR to the absolute LocalModel directory. Verify SHA-256 hashes before running.
+```text
+workspace/
+├── Runbook/
+│   └── app.py
+└── LocalModel/
+    ├── qwen.gguf
+    └── runtime/
+        └── llama-server.exe
+```
+
+<details>
+<summary>Windows x64 downloads, file checks and inference settings</summary>
+
+To reproduce the Qwen runs, use [Qwen2.5-1.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) and [llama.cpp b13759](https://github.com/ggml-org/llama.cpp/releases/tag/b13759).
+
+On Windows x64, put [the checkpoint](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf) at `LocalModel/qwen.gguf` and extract [the CPU build](https://github.com/ggml-org/llama.cpp/releases/download/b13759/llama-b13759-bin-win-cpu-x64.zip) into `LocalModel/runtime` so it contains `llama-server.exe`. Verify SHA-256 hashes before running.
 
 - Model · 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
 - Runtime ZIP · d19bc55b02fa0d1ed29f3b7b5330b3b710a50a1c8bc63321d8b9d47fa9530027
 
 [local_model.py](local_model.py) starts a private offline server for one live run, formats ChatML prompts and constrains completion with a grammar. Python checks the result again. The worker uses four CPU threads, a 1,536-token context and greedy decoding. The Windows job closes the worker if the parent exits. Failures are visible. Select a baseline explicitly if inference is unavailable. The playback control reuses the completed trace. [test_extensions.py](test_extensions.py) tests rejection and error paths. The benchmark reuses a warm server, so its timings differ from separate UI requests.
 
-## Telemetry and repair
-
-Noisy observations → ranked probes → direct SQLite check → permission gate → transactional repair → aggregate verification.
-
-The fixtures disable a configuration flag, stale a cached value, remove a lookup index or combine the first two faults. Index checks inspect the query plan. Only a confirmed fault is repaired. The executor can attempt each probe once. After a partial repair, the learned mode gets fresh synthetic telemetry for the residual fault and reranks remaining tools. Review mode stops before repair. Blocking one probe leaves the separate aggregate health signal available.
-
-## Recovery results
-
-Training uses 270 synthetic observations with Gaussian noise .25. The held-out single-fault replay uses 40 seeds × 3 scenarios, noise .42. All three scenarios use the same simulator as training.
-
-<details>
-<summary>Resolution and probe counts</summary>
-
-| Policy | Resolved | Mean probes attempted |
-|---|---:|---:|
-| Fixed | 120/120 | 2.00 |
-| Learned | 120/120 | 1.37 |
-| Required probe unavailable | 0/120 | 3.00 |
-
 </details>
 
-The blocked evaluation deliberately removes the only permitted path to repair the injected fault. Compound recovery is covered by a separate regression test.
-
-To reproduce the saved [results](results.json), run the following commands in the same directory. Keep the new file separate for comparison. Floating-point results and execution times may vary with the environment.
+<details>
+<summary>Run tests and reproduce the two benchmarks</summary>
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
 .\.venv\Scripts\python.exe -X utf8 app.py evaluate | Set-Content -Encoding utf8 rerun.json
 ```
 
-Follow investigate in [experiment.py](experiment.py). The fixture is committed before an explicit BEGIN. The check runs inside the transaction, then a commit or rollback is followed by a fresh read. The snapshot is replay evidence for the operator and is kept out of the model prompt. [test_workflow.py](test_workflow.py) checks both data updates and index creation.
+Compare `rerun.json` with [the saved recovery runs](results.json). To rerun the one-probe experiment with Qwen installed, use `.\.venv\Scripts\python.exe benchmark_llm.py`. This replaces [llm_results.json](llm_results.json), which includes individual reports and choices.
 
-[app.py](app.py) serves the [interface](index.html). NumPy and SciPy support the numerical work. Scikit-learn supplies the estimators, Joblib is a pinned dependency and threadpoolctl limits CPU threads.
+[app.py](app.py) serves [index.html](index.html). Scikit-learn trains the classifier, NumPy and SciPy handle numerical operations, Joblib is a pinned dependency and threadpoolctl limits CPU threads.
 
 To rebuild the [figure](docs/plot.py) from the saved results, run `.\.venv\Scripts\python.exe -m pip install matplotlib==3.8.4` followed by `.\.venv\Scripts\python.exe docs/plot.py`.
 
-## What the simulator cannot establish
+</details>
 
-Scores come from a simulator informed by the injected fault. Repair operations affect only local fixtures. A successful query-plan change does not prove lower latency. There is no shell, background worker or persistent incident history. Review added a compound-fault replan and checks for denied writes and idempotent index restoration.
+## What this exercise leaves open
+
+The database operations are real. The faults, reports and monitoring signals are simulated. Each run ends when the in-memory database closes. The index check verifies that SQLite changed its query plan. Measuring a speedup would require a representative workload. Runbook has no shell access and no connection to a production service.
