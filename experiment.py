@@ -1,9 +1,10 @@
 import sqlite3
 from contextlib import closing
 
-import local_model
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+
+import local_model
 
 TOOLS = ("config", "cache", "index")
 # Synthetic telemetry distributions. Labels indicate the useful diagnostic probe.
@@ -113,7 +114,8 @@ def run(
     return investigate(fault, seed, blocked, mode, strategy, report, budget, None)
 
 
-def investigate(fault, seed, blocked, mode, strategy, report, budget, choose):
+def ranking(fault, seed, strategy, report):
+    votes = {}
     symptoms = signals("config" if fault == "compound" else fault, seed, 0.42)
     scores = dict(zip(policy.classes_, policy.predict_proba([symptoms])[0]))
     order = (
@@ -132,6 +134,40 @@ def investigate(fault, seed, blocked, mode, strategy, report, budget, choose):
         }
         if strategy == "keywords":
             order.sort(key=lambda k: -votes[k])
+    return symptoms, scores, order, votes
+
+
+def pick(order, scores, votes, strategy, report, trace, choose):
+    if choose and len(order) > 1:
+        options = [k for k, v in TOOL_IDS.items() if v in order]
+        selected = choose(
+            PROMPT, {"report": report, "observations": trace[1:]}, options
+        )
+        tool = TOOL_IDS[local_model.validate(selected, options)]
+        trace.append(["Qwen", tool, "Proposed probe " + selected])
+        if strategy == "hybrid":
+            sensor = max(order, key=scores.get)
+            if sensor != tool and all(
+                votes[sensor] > votes[k] for k in order if k != sensor
+            ):
+                tool = sensor
+                trace.append(
+                    [
+                        "cross-check",
+                        tool,
+                        "Telemetry and unique keyword leader agree",
+                    ]
+                )
+        order.remove(tool)
+    else:
+        tool = order.pop(0)
+        if choose:
+            trace.append(["policy", tool, "Only remaining tool"])
+    return tool
+
+
+def investigate(fault, seed, blocked, mode, strategy, report, budget, choose):
+    symptoms, scores, order, votes = ranking(fault, seed, strategy, report)
     trace = []
     found = []
     evidence = []
@@ -161,31 +197,7 @@ def investigate(fault, seed, blocked, mode, strategy, report, budget, choose):
         trace.append(["health", "degraded", "Aggregate check failed"])
         probes = 0
         while order and probes < budget:
-            if choose and len(order) > 1:
-                options = [k for k, v in TOOL_IDS.items() if v in order]
-                selected = choose(
-                    PROMPT, {"report": report, "observations": trace[1:]}, options
-                )
-                tool = TOOL_IDS[local_model.validate(selected, options)]
-                trace.append(["Qwen", tool, "Proposed probe " + selected])
-                if strategy == "hybrid":
-                    sensor = max(order, key=scores.get)
-                    if sensor != tool and all(
-                        votes[sensor] > votes[k] for k in order if k != sensor
-                    ):
-                        tool = sensor
-                        trace.append(
-                            [
-                                "cross-check",
-                                tool,
-                                "Telemetry and unique keyword leader agree",
-                            ]
-                        )
-                order.remove(tool)
-            else:
-                tool = order.pop(0)
-                if choose:
-                    trace.append(["policy", tool, "Only remaining tool"])
+            tool = pick(order, scores, votes, strategy, report, trace, choose)
             probes += 1
             if tool == blocked:
                 trace.append([tool, "unavailable", "Skipped by fault injector"])

@@ -5,11 +5,13 @@ import json
 import sys
 from inspect import signature
 from pathlib import Path
-from wsgiref.simple_server import make_server
+from wsgiref.simple_server import WSGIServer, make_server
+
+from threadpoolctl import threadpool_limits
 
 import experiment
+import interactive
 from local_model import LocalError
-from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parent
 PORT = 8714
@@ -41,22 +43,23 @@ def application(env, start):
         if not path.is_file():
             return respond("404 Not Found", b"{}")
         return respond("200 OK", path.read_bytes())
-    if env["PATH_INFO"] != "/run" or env["REQUEST_METHOD"] != "POST":
+    if env["PATH_INFO"] not in ("/run", "/step") or env["REQUEST_METHOD"] != "POST":
         return respond("404 Not Found", b"{}")
     try:
         n = int(env.get("CONTENT_LENGTH") or 0)
         if not 0 < n <= 65000 or env.get("CONTENT_TYPE") != "application/json":
             raise ValueError("Send JSON under 65 KB")
         args = json.loads(env["wsgi.input"].read(n))
-        params = signature(experiment.run).parameters
+        handler = interactive.step if env["PATH_INFO"] == "/step" else experiment.run
+        params = signature(handler).parameters
         if not isinstance(args, dict) or any(
             k not in params or type(v) is not params[k].annotation
             for k, v in args.items()
         ):
             raise ValueError("Unexpected parameter or type")
-        signature(experiment.run).bind(**args)
+        signature(handler).bind(**args)
         with threadpool_limits(limits=1):
-            result = experiment.run(**args)
+            result = handler(**args)
         return respond("200 OK", json.dumps(result, allow_nan=False).encode())
     except LocalError as exc:
         return respond(
@@ -73,6 +76,8 @@ if __name__ == "__main__":
         with threadpool_limits(limits=1):
             print(json.dumps(experiment.evaluate(), indent=2, allow_nan=False))
     else:
+        # Windows may otherwise route new requests to an older open demo.
+        WSGIServer.allow_reuse_address = False
         try:
             listener = make_server("127.0.0.1", PORT, application)
         except OSError as exc:

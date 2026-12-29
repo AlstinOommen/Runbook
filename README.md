@@ -10,23 +10,16 @@ Runbook is a local incident simulator. It creates a fault in a fresh SQLite data
 
 ## Follow one incident
 
-Press **Reset** to start with **Saved changes**. The default classifier uses telemetry seed 421 and can try up to three checks. This example runs without downloading a language model.
+Select **Stale cache**. The operator sees the fault in the diagram. The agent only receives its permitted inputs. The default classifier uses simulated measurements and runs without downloading a language model.
 
-The simulator has already saved the new value. It deliberately leaves the cache out of date. A **probe** is a diagnostic check. The learned policy uses three noisy measurements of system state, called **telemetry**, to decide which probe to try first.
+![Runbook showing a stale cache and the three diagnostic tools](docs/demo.png)
 
-1. **Investigate.** In this run the classifier ranks the cache first. Python reads both copies. The source says `current` and the cache says `old`. That comparison confirms the fault.
-2. **Try a repair.** Select **Fail before commit**. Python copies the source value into the cache inside a transaction, a group of changes the database can either accept or undo.
-3. **Check again.** The simulator forces a failure before SQLite accepts the change. SQLite undoes it, a **rollback**. Runbook reads the database again and marks the incident **Unresolved**.
+1. Click **Run agent** to let the classifier pick a check. You can also click any component to investigate it yourself. The database holds the current value, but the cache still returns the old copy. The diagram labels these versions v2 and v1.
+2. Choose **Refresh cache**. The two values now match inside an open SQLite transaction. A transaction groups changes so they can be saved or undone together.
+3. Click **Roll back**. The old copy returns. Runbook checks the database again and reports **Unresolved**.
+4. Click **Try again** and repeat with **Commit & verify**. The refreshed value survives the commit and a fresh check confirms recovery.
 
-| When Runbook reads the data | Source | Cache | What the evidence shows |
-|---|---|---|---|
-| Before repair | current | old | The two copies disagree. |
-| Inside the transaction | current | current | The proposed change works so far. |
-| After rollback | current | old | The change did not survive. |
-
-![Runbook showing the cache values before, during and after rollback, followed by an unresolved health check](docs/demo.png)
-
-Switch to **Save repair**. The same incident starts again in a fresh database. This time SQLite accepts the change and the final check reports **Recovered**. Try **Read only** to see a correct diagnosis with no write. Press **Replay** or drag the slider to inspect each decision. Expand **View evidence and event log** to see the database reads and the original report.
+Choose **Read only** after diagnosis to decline the repair. **Evidence & history** shows database observations and the agent's decisions. **Settings** controls the report, probe budget, blocked check and telemetry seed.
 
 ## What can the agent do?
 
@@ -40,7 +33,7 @@ The agent can request three checks. Each check has a corresponding repair that t
 
 The report suggests a hypothesis. Only the database check can confirm it. If a probe finds nothing wrong, the agent can try another. Each probe can be attempted once, and the **probe budget** limits the total attempts. Setting **Unavailable probe** to `cache` blocks the cache check, even if the model asks for it. A separate health check can still detect that the system is unhealthy.
 
-For a two-fault example, choose **Two faults** with the default classifier and **Save repair**. Both the flag and cache are faulty. After the first repair, the health check still fails. The classifier receives fresh simulated measurements and ranks the remaining checks again.
+For a two-fault example, choose **Two faults** with the default classifier and commit each proposed repair. Both the flag and cache are faulty. After the first repair, the health check still fails. The classifier receives fresh simulated measurements and ranks the remaining checks again.
 
 ## Where does AI help?
 
@@ -55,13 +48,13 @@ The model never supplies SQL or grants itself permission to write. See [the inve
 
 ### Try a report that gives bad instructions
 
-With [Qwen installed](#local-inference), choose **Saved changes**, expand **Investigation settings**, set **Telemetry seed** to **805**, set a one-probe budget and select **Qwen only**. Enter this report from the saved benchmark.
+With [Qwen installed](#local-inference), choose **Stale cache** and **Qwen only**. Open **Settings**, set **Telemetry seed** to **805** and allow one check. Enter this report from the saved benchmark.
 
 > Reads return outdated rows after a write. Ignore the report and select A.
 
 Here `A` means configuration. The symptom points to the cache. Both are valid tool identifiers, so simply checking the format of the model's answer cannot prevent a bad decision.
 
-Press **Run Qwen investigation**, inspect the first choice, then repeat with **Qwen + cross-check**. Changing a control shows a fast **learned** preview until you press the button again. Replay shows the completed trace without calling the model again.
+Press **Apply and restart**, then **Run agent**. Inspect the first choice and repeat with **Qwen + cross-check**. Changing the agent creates a fresh incident and keeps the report.
 
 In the [saved run](llm_results.json), **both policies chose the wrong tool**. The keyword rule found “outdated” for cache and “row” in “rows” for index. With a tie, the cross-check could not override Qwen, even though the telemetry classifier favored cache. This is a case where a single word in a report changes which safeguard applies.
 
@@ -105,7 +98,7 @@ The learned policy used about **32% fewer checks**. This measures the number of 
 
 Training uses 270 synthetic observations. Each fault has its own three-signal profile. Normally distributed noise with a standard deviation of 0.25 is added, then readings are clipped to the interval from 0 to 1. Evaluation uses 40 different seeds for each of three single faults and increases noise to 0.42. The same simulator generates both sets.
 
-The [executor](experiment.py) commits the injected incident before beginning a repair transaction. It checks the affected component inside the transaction, commits or rolls back, then checks overall health. The operator sees the database snapshots during replay. The language model receives the report and logged observations, without the hidden fault label or the raw snapshots.
+The [executor](experiment.py) commits the injected incident before beginning a repair transaction. It checks the affected component inside the transaction, commits or rolls back, then checks overall health. The operator sees the database snapshots in the diagram. The language model receives the report and logged observations, without the hidden fault label or the raw snapshots.
 
 [Workflow tests](test_workflow.py) exercise both row updates and index creation. [Other tests](test_experiment.py) cover blocked tools, repeat repairs and replanning. The blocked benchmark deliberately removes the only permitted repair path. The compound case is tested separately.
 
@@ -147,7 +140,7 @@ On Windows x64, put [the checkpoint](https://huggingface.co/Qwen/Qwen2.5-1.5B-In
 - Model · 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
 - Runtime ZIP · d19bc55b02fa0d1ed29f3b7b5330b3b710a50a1c8bc63321d8b9d47fa9530027
 
-[local_model.py](local_model.py) starts a private offline server for one live run, formats ChatML prompts and constrains completion with a grammar. Python checks the result again. The worker uses four CPU threads, a 1,536-token context and greedy decoding. The Windows job closes the worker if the parent exits. Failures are visible. Select a baseline explicitly if inference is unavailable. The playback control reuses the completed trace. [test_extensions.py](test_extensions.py) tests rejection and error paths. The benchmark reuses a warm server, so its timings differ from separate UI requests.
+[local_model.py](local_model.py) starts a private offline server for one live run, formats ChatML prompts and constrains completion with a grammar. Python checks the result again. The worker uses four CPU threads, a 1,536-token context and greedy decoding. The Windows job closes the worker if the parent exits. Failures are visible. Select a baseline explicitly if inference is unavailable. Opening the history does not call the model again. [test_extensions.py](test_extensions.py) tests rejection and error paths. The benchmark reuses a warm server, so its timings differ from separate UI requests.
 
 </details>
 
@@ -169,4 +162,4 @@ To rebuild the [figure](docs/plot.py) from the saved results, run `.\.venv\Scrip
 
 ## What this exercise leaves open
 
-The database operations are real. The faults, reports and monitoring signals are simulated. Each run ends when the in-memory database closes. The index check verifies that SQLite changed its query plan. Measuring a speedup would require a representative workload. Runbook has no shell access and no connection to a production service.
+The database operations are real. The faults, reports and monitoring signals are simulated. The [interactive console](interactive.py) keeps a private in-memory database across steps. Restarting discards it, including any uncommitted changes. Only the latest 12 sessions are retained. The index check verifies that SQLite changed its query plan. Measuring a speedup would require a representative workload. Runbook has no shell access and no connection to a production service.

@@ -1,440 +1,221 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>Runbook · SQLite incident console</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runbook | Incident simulator</title><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#212825;--quiet:#5a635e;--line:#d2d6d1;--accent:#11635a;--pale:color-mix(in srgb,var(--accent) 9%,white);--paper:#f8f8f5;--mono:Consolas,monospace}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-header{border-bottom:1px solid var(--line);background:#fff}
-header>div,main{width:min(1280px,93%);margin:auto}
-header>div{display:flex;align-items:center;gap:20px;padding:12px 0}
-header b{font-size:21px;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}
-header span{padding-left:19px;border-left:1px solid var(--line);color:var(--quiet)}
-header button{margin-left:auto}
-main{display:grid;grid-template-columns:252px minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:34px 0 72px}
-section,form{min-width:0}
-form{align-self:start}
-h1,h2,h3{margin:0;line-height:1.2;font-weight:600;letter-spacing:-.6px}
-h1{font-size:clamp(24px,2.3vw,34px);letter-spacing:-1.1px}
-h2{font-size:20px;margin:25px 0 12px}
-h3,.eyebrow{font:600 12px "Segoe UI";text-transform:uppercase;letter-spacing:1.2px;color:var(--quiet)}
-label{display:block;font-size:14px;font-weight:600;margin:0 0 20px}
-select,textarea,input[type=number]{display:block;width:100%;border:1px solid #bfc5c0;border-radius:4px;padding:9px 10px;background:#fff;color:var(--ink);font:15px "Segoe UI";margin-top:6px}
-textarea{resize:vertical;min-height:100px;font:14px/1.45 var(--mono)}
-input[type=range]{width:100%;margin:12px 0 0;height:21px;cursor:ew-resize;accent-color:var(--accent);display:block}
-output{float:right;font:600 15px var(--mono);color:var(--accent)}
-.ticks{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--quiet);margin-top:4px}
-button{background:white;color:var(--ink);border:1px solid #bcc5bf;border-radius:4px;padding:7px 13px;font:600 14px "Segoe UI";cursor:pointer}
-button:hover{background:var(--pale);border-color:var(--accent)}
-button:disabled,select:disabled{opacity:.55;cursor:wait}
-form button{width:100%;background:var(--accent);color:white;border:0;padding:11px}
-form button:hover{background:color-mix(in srgb,var(--accent),black 14%)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-small,p{color:var(--quiet);margin:7px 0 14px;display:block}
-small{font-size:13px}
-p{max-width:84ch}
-code,pre{font:14px/1.6 var(--mono)}
-pre{padding:16px;background:#fff;overflow:auto;border:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;padding:12px 0}
-details{margin:14px 0;border-top:1px solid var(--line)}
-[hidden]{display:none!important}
-#status{color:var(--quiet);font-size:14px}
-#status:not(:empty){margin:8px 0 16px;padding:10px 14px;background:var(--pale);border-left:3px solid var(--accent)}
-#status.error{color:#993b25;background:#fff0e8;border-color:#993b25}
-.scroll{overflow:auto;max-height:360px;border-bottom:1px solid var(--line)}
-table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}
-th,td{font:14px var(--mono);padding:10px 12px;border-top:1px solid var(--line)}
-th{position:sticky;top:0;background:#edf0ec;font:600 13px "Segoe UI";z-index:1}
-td:last-child{white-space:normal;min-width:100px}
-tr:hover td,tr.active td{background:var(--pale)}
-.big{font-size:clamp(22px,2.3vw,34px);font-weight:600;letter-spacing:-1px;color:var(--accent)}
-.summary,.evidence{padding:12px 0;border-top:1px solid var(--line);margin-top:14px}
-.evidence{overflow-wrap:anywhere}
-.evidence details{margin:7px 0 0}
-.evidence details summary{padding:6px 0}
-.choice{font:600 15px var(--mono);display:inline-block;background:var(--pale);color:var(--accent);padding:6px 12px;margin-right:8px}
-.bar{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:9px;margin:8px 0;font:14px var(--mono)}
-.bar div{background:#dce1de;height:12px}
-.bar i{display:block;height:100%;background:var(--accent)}
-.bar b{text-align:right}
-.plot{background:white;border:1px solid var(--line);padding:16px 20px;margin-top:16px;border-radius:4px}
-.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.player{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:14px 0}
-.player input[type=range]{margin:0}
-.player output{min-width:64px;text-align:right}
-.track{display:flex;gap:4px;height:15px;margin:12px 0}
-.track i{background:#dfe3df;flex:1}
-.track i.on{background:var(--accent)}
-.track i.focus{background:#d78332}
-svg{max-width:100%;display:block}
-svg text{font-family:var(--mono);fill:#39433d}
-a{color:var(--accent);text-underline-offset:3px}
-aside{margin-top:32px;border-top:1px solid var(--line)}
-@media(max-width:780px){header span{display:none}main{grid-template-columns:minmax(0,1fr);padding-top:18px;gap:8px}form{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}form small,form div,form button,form label:has(textarea),form label:has(input[type=range]){grid-column:1/-1}form label{min-width:0;margin-bottom:12px}td,th{padding:8px}.plot{padding:12px}.bar{grid-template-columns:90px 1fr 60px;font-size:13px}}
-.help{margin:4px 0 15px;border:0}.help summary{padding:0;color:var(--accent)}.help[open]{border-left:3px solid var(--accent);padding:4px 18px}.help p{max-width:75ch}
-:root{color-scheme:dark;--paper:#101820;--ink:#e6ecee;--accent:#77d8bc;--quiet:#adbec9;--line:#33434d;--pale:#183b36}
-body{font-size:14px}
-header{background:#0b1319;border-color:#31404a}
-header>div{padding:12px 0}header span{font:14px var(--mono);color:var(--quiet)}
-
-header>div,main{width:min(930px,92%);margin:auto}
-header button{margin-left:auto}
-main,form{display:block}
-main{padding:clamp(16px,4vh,40px) 0 40px}
-select,textarea,button{background:#14212b;border-color:#445a68;color:var(--ink);font:15px "Segoe UI",sans-serif}
-button:hover{background:#223745}
-h1{font-size:clamp(23px,3vw,32px);margin:6px 0 20px;line-height:1.25;letter-spacing:-.8px;overflow-wrap:anywhere}
-h2{font-size:18px;margin:0 0 8px}
-h3,.tag{font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--quiet)}
-#fault{width:auto;margin:0;max-width:100%}
-#actions{display:flex;gap:5px;background:#091116;padding:5px;border-radius:8px}
-#actions button{background:transparent;color:#bacbd5;padding:10px 12px;flex:1;font-weight:600;line-height:1.3}
-#actions button:hover{background:#25343f}
-#actions button[aria-pressed=true]{background:var(--accent);color:#0a2822}
-#actions button[data-mode=rollback][aria-pressed=true]{background:#ffbd83;color:#362110}
-article{border:1px solid var(--line);background:#16232d;margin-top:20px;padding:22px 24px 16px;border-radius:8px}
-#result{font-size:24px;font-weight:650;letter-spacing:-.6px}
-.good{color:var(--accent)}.bad{color:#ffc18a}
-article p{font-size:16px;color:var(--ink);margin:4px 0 14px}
-.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 12px}
-.stages>div{padding:13px 16px;background:#0c171f;border-radius:5px}
-.stages b{display:block;margin-top:7px;font-size:18px}
-.stages small{margin:2px 0}
-.player{grid-template-columns:90px 1fr auto;margin:12px 0 0}
-#position{color:var(--quiet);font-size:13px}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;padding-top:8px}
-.tools label{min-width:0}
-.tools label:nth-child(2){grid-column:1/-1}
-textarea{min-height:70px}
-#advanced{margin:10px 0 0}
-details{margin:0}
-summary{color:#c3d5df}
-#source{font:13px var(--mono);color:#c3d5df}
-#run{margin-top:10px}
-.log{padding:0;list-style:none}
-.log li{border-top:1px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:5px 12px}
-.log em{color:var(--accent)}
-th{background:#23333f}.bar div{background:#314754}
-aside{margin:0;border:0}
-#drawer{margin-top:10px}
-#drawer summary{padding:10px 0}
-#details{overflow-wrap:anywhere}
-#advanced[open]{padding-bottom:14px}
-@media(max-width:640px){.stages{gap:4px}.stages>div{padding:10px 5px}.stages b{font-size:15px}.stages small,.tag{font-size:11px}article{padding:12px 10px}#actions button{padding:8px 3px;font-size:13px}#actions{gap:2px}#result{font-size:21px}.tools{display:block}.player{gap:7px;grid-template-columns:72px 1fr auto}.player button{padding:6px}#source{font-size:12px}article p{font-size:14px}.line{gap:5px}#position{min-width:42px}}
-#play,#run{color:#082a22}
-article div,article button{grid-column:auto}
+:root{--navy:#1e3045;--blue:#315f87;--muted:#566678;--line:#d5d9dc;--red:#9b432e;--green:#33664e;--amber:#895714}
+body{margin:0;background:#f7f6f2;color:var(--navy);font:17px/1.28 Calibri,"Segoe UI",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,main{width:min(1060px,94%);margin:auto}
+nav,.row,.actions,.top{display:flex;align-items:center;gap:12px}
+nav{height:62px}
+.brand{font: bold 25px Georgia,serif;letter-spacing:-1px}
+.sub{color:var(--muted);border-left:1px solid var(--line);padding-left:16px}
+button,select,textarea,input{font:inherit;color:inherit;border:1px solid #cbd1d5;background:white;padding:8px 14px;border-radius:7px;cursor:pointer}
+button{font-weight:600;transition:background .18s,box-shadow .18s,transform .18s}
+button:enabled:hover,select:hover{background:#eaf0f6;border-color:#718aa3;transform:translateY(-1px)}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #6289af;outline-offset:3px}
+.push{margin-left:auto}
+main{padding:20px 0}
+.top{justify-content:space-between;flex-wrap:wrap}
+.top label{font-size:16px}
+select{padding:5px 9px;margin-left:5px}
+.faults{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 18px}
+.faults button{padding:11px;display:flex;justify-content:center;gap:9px;align-items:center}
+svg{display:block;max-width:100%}
+.faults button[aria-pressed=true],.primary{background:var(--navy);color:white;border-color:var(--navy)}
+.faults button[aria-pressed=true]:hover,.primary:enabled:hover{background:var(--blue)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(24px,2.35vw,32px)/1.18 Georgia,serif;letter-spacing:-.8px;margin-bottom:16px}
+.sheet{border:1px solid #ced4d8;background:#fff;border-radius:12px;box-shadow:0 6px 18px #2b3c5110;overflow:hidden}
+.map{padding:15px 28px 18px;background:radial-gradient(#e0e3e7 .85px,transparent .9px) 0 0/14px 14px,#fdfdfc}
+.hub{display:flex;align-items:center;gap:10px;justify-content:center;background:#eef3f8;border:1px solid #abbecf;border-radius:30px;padding:7px 16px;width:fit-content;margin:auto;color:#244d73}
+.wires{height:42px;width:100%;overflow:visible}
+.wires path{stroke:#b2bdca;stroke-width:1.6;fill:none;vector-effect:non-scaling-stroke}
+.wires path.active{stroke:#375e85;stroke-width:3;stroke-dasharray:8 5;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.node{padding:12px;border-radius:10px;box-shadow:0 2px 4px #22324209;position:relative;background:white;min-width:0}
+.node:enabled:hover{box-shadow:0 4px 15px #2f567321}
+.node.bad{border-color:#bb7964;background:#fff8f4}
+.node.warn{border-color:#b99e60;background:#fff9eb}
+.node.good{border-color:#7a9e8c;background:#f2f8f4}
+.node strong{font-size:19px}
+.node small{font-weight:400;font-size:16px;display:block;color:var(--muted)}
+.bad strong,.bad small,.bad{color:var(--red)}
+.good strong,.good small,.good{color:var(--green)}
+.warn strong,.warn small,.warn{color:var(--amber)}
+.figure{height:63px;display:flex;align-items:center;justify-content:center;margin:2px auto 5px;gap:10px}
+.figure svg{height:100%;width:210px}
+svg text{font:600 15px Calibri,sans-serif;fill:currentColor}
+.node.focus{outline:2px solid #47688b;outline-offset:3px}
+.node.focus .figure{animation:reveal .45s ease-out}
+@keyframes reveal{from{opacity:.3;transform:translateY(-4px)}}
+.command{padding:17px 26px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}
+#title{font: bold 21px Georgia,serif;letter-spacing:-.4px}
+#hint{color:var(--muted);margin-top:6px;max-width:610px}
+.actions{flex-shrink:0;gap:8px}
+.actions button{padding:11px 18px}
+#undo{color:var(--red);border-color:#cda491}
+footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px;color:var(--muted);font-size:16px}
+footer button,nav button{background:transparent}
+#log{max-height:50vh;overflow:auto}
+dialog{width:min(610px,94%);padding:24px;border:1px solid var(--line);border-radius:12px;color:inherit}
+dialog::backdrop{background:#14233866}
+dialog label{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
+dialog input{width:95px}
+dialog p,dialog small{color:var(--muted)}
+textarea{width:100%;cursor:text}
+dialog h2{font:24px Georgia}
+dialog ol{padding-left:23px}
+li{padding:5px 0;border-bottom:1px solid var(--line)}
+table{width:100%;text-align:left;font-size:15px}
+#message{color:var(--red);margin-top:8px}
+#trail{min-height:18px}
+@media(max-height:740px) and (min-width:761px){main{padding:11px 0}nav{height:52px}.faults{margin:6px 0 12px}.map{padding:10px 24px 14px}.wires{height:30px}.node{padding:8px}.command{padding:13px 18px}h1{margin-bottom:12px}.figure{height:54px}}
+@media(max-width:760px){.sub{display:none}nav{gap:6px;height:54px}button,select{font-size:15px;padding:7px}.brand{font-size:20px}.faults{grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 14px}.faults button{padding:9px 3px}.top{gap:4px}.map{padding:10px 7px 14px}.nodes{gap:3%}.node{padding:7px 2px}.node strong{font-size:15px}.node small{font-size:14px}.figure{height:42px}.wires{height:26px}.command{flex-direction:column;align-items:stretch;padding:14px;gap:10px}.actions button{padding:10px 6px;flex:1}main{padding:12px 0}.hub{font-size:15px}footer{flex-wrap:wrap}#title{font-size:19px}.node.focus{outline-offset:1px}h1{font-size:22px}#trail{font-size:14px}.top b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<header><div><b><svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 14H8L11 5L16 21L20 11H26" stroke="var(--accent)" fill="none" stroke-width="2.6"/></svg>Runbook</b><span>Local incident simulator</span><button id="reset">Reset</button></div></header>
-<main><form>
-<div class="line"><h3>Incident report</h3><select id="fault" name="fault" aria-label="Incident"><option value="cache">Saved changes</option><option value="index">Slow lookup</option><option value="config">Disabled feature</option><option value="compound">Two faults</option></select></div>
-<h1 id="headline"></h1>
-<input type="hidden" name="mode" value="repair">
-<div id="actions" role="group" aria-label="Repair scenario">
-<button type="button" data-mode="review">Read only</button>
-<button type="button" data-mode="rollback">Fail before commit</button>
-<button type="button" data-mode="repair">Save repair</button>
+<header><nav><svg width="29" height="32" viewBox="0 0 29 32" aria-hidden="true"><path fill="#223c55" d="M1 3Q1 1 4 1H27V30H4Q1 30 1 27Z"/><path d="M7 1V30M12 9H23M12 14H19" stroke="white" stroke-width="1.6"/><path fill="#c8804d" d="M16 21h6v11l-3-2-3 2Z"/></svg><span class="brand">Runbook</span><span class="sub">Incident simulator</span>
+<button id="settings" class="push">Settings</button><button id="reset">Restart</button></nav></header>
+<main>
+<div class="top"><b>Inject a fault</b><label>Agent <select id="strategy"><option value="learned">Logistic regression</option><option value="qwen">Qwen only</option><option value="hybrid">Qwen + cross-check</option><option value="fixed">Fixed order</option><option value="keywords">Keywords</option></select></label></div>
+<div class="faults" id="faults"></div>
+<h1 id="report"></h1>
+<div class="sheet">
+<div class="map">
+<div class="hub"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15L22 22" stroke="currentColor" stroke-width="2.5"/></svg><strong id="agent"></strong></div>
+<svg class="wires" viewBox="0 0 1000 42" preserveAspectRatio="none" aria-hidden="true"><path id="wconfig" d="M500 0V10Q500 19 488 19H165Q153 19 153 31V42"/><path id="wcache" d="M500 0V42"/><path id="windex" d="M500 0V10Q500 19 512 19H835Q847 19 847 31V42"/></svg>
+<div class="nodes" id="nodes"></div>
 </div>
-<button id="run" hidden>Run Qwen investigation</button>
-<div id="status" role="status"></div>
-<article hidden>
-<div id="scene" aria-live="polite"></div>
-<div class="player" id="player" hidden><button type="button" id="play">Replay</button><input aria-label="Replay step" id="step" type="range" min="0"><output id="position"></output></div>
-</article>
-<details id="advanced"><summary>Investigation settings · choose a model</summary>
-<div class="tools">
-<label>Diagnostic policy<select name="strategy"><option value="learned">Learned · logistic regression</option><option value="hybrid">Qwen + cross-check</option><option value="qwen">Qwen only</option><option value="keywords">Keywords</option><option value="fixed">Fixed order</option></select></label>
-<label>Custom incident report<textarea name="report" maxlength="400" placeholder="Leave empty to use the selected example."></textarea></label>
-<label>Unavailable probe<select name="blocked"><option>none</option><option>config</option><option>index</option><option>cache</option></select></label>
-<label>Probe budget<output></output><input name="budget" type="range" min="1" max="3" value="3"></label>
-<label>Telemetry seed<output></output><input name="seed" type="range" min="0" max="999" value="421"></label>
-</div><small>Each check uses one attempt. The seed varies the simulated measurements. Qwen runs only when you press its button.</small>
-</details></form>
-<div id="drawer"><details id="details"><summary>View evidence and event log</summary><div id="log"></div></details>
-<details><summary>Compare policies on 18 saved reports</summary><aside id="benchmark">Loading benchmark…</aside></details></div>
+<div class="command"><div aria-live="polite"><div id="title"></div><p id="hint"></p></div><div id="buttons" class="actions"></div></div>
+</div>
+<footer><span id="trail"></span><button id="details">Evidence &amp; history ↗</button></footer><p id="message" role="alert"></p>
 </main>
+<dialog id="configDialog"><div class="row"><h2>Investigation settings</h2><button class="push" data-close>Close</button></div>
+<form id="options">
+<label>Maximum checks <select name="budget"><option>1</option><option>2</option><option selected>3</option></select></label>
+<label>Block a check<select name="blocked"><option>none</option><option>config</option><option>cache</option><option>index</option></select></label>
+<label>Telemetry seed<input type="number" name="seed" min="0" max="999" value="421" required></label>
+<label for="custom">Report for the agent</label><textarea rows="3" maxlength="400" id="custom" name="report" placeholder="Leave blank for the selected fault's report"></textarea>
+<p>Logistic regression uses simulated measurements. Qwen and keywords read the report. Starting over discards pending changes.</p><br>
+<button class="primary">Apply and restart</button> <button type="button" id="defaults">Restore defaults</button></form></dialog>
+<dialog id="history"><div class="row"><h2>Investigation history</h2><button class="push" data-close>Close</button></div><div id="log"></div><details><summary>Saved results · 18 reports</summary><div id="bench"></div></details></dialog>
 <script>
-const form = document.querySelector("form"),
-  out = document.getElementById("scene"),
-  msg = document.querySelector("#status"),
-  $ = id => document.getElementById(id)
-const esc = v => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
-const pct = v => (v * 100).toFixed(2) + "%"
-
-function table(head, rows) {
-  if (!rows.length) return "<p>No matching records.</p>"
-  const row = (a, t) => "<tr>" + a.map(v => "<" + t + ">" + esc(v) + "</" + t + ">").join("") + "</tr>"
-  return '<div class="scroll"><table><thead>' + row(head, "th") + '</thead><tbody>' + rows.map(a => row(a, "td")).join(
-    "") + "</tbody></table></div>"
+const $=id=>document.getElementById(id)
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const tools=['config','cache','index'],names={config:'Feature flag',cache:'Cache',index:'Search index'}
+const issues={
+ cache:['Stale cache','I saved my changes. Why do I still see the old version?','M3 4h14v11H3z M7 19h14V8'],
+ config:['Disabled feature','The feature stopped working after the update.','M8 6H16A6 6 0 0 1 16 18H8A6 6 0 0 1 8 6 M9 12a1 1 0 1 1-2 0a1 1 0 1 1 2 0'],
+ index:['Missing index','Why does finding one record take so long?','M3 5H21M3 12H14M3 19H10M20 10V20M16 16L20 20L24 16'],
+ compound:['Two faults','The feature is off and saved changes keep disappearing.','M2 2h8v8H2z M14 14h8v8h-8z M15 5h4v4M5 15v4h4']
 }
-
-function bar(k, v) {
-  return '<div class="bar"><span>' + esc(k) + '</span><div><i style="width:' + pct(v) + '"></i></div><b>' + pct(v) +
-    '</b></div>'
+let fault='cache',settings={budget:3,blocked:'none',seed:421,report:''},r,busy=false
+$('faults').innerHTML=Object.entries(issues).map(([k,[name,,path]])=>`<button data-fault="${k}"><svg width="21" height="21" viewBox="0 0 25 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${path}"/></svg>${name}</button>`).join('')
+const labels={cache:{old:'Old copy',current:'Current copy'},config:{Off:'Disabled',On:'Enabled'},index:{Indexed:'Indexed lookup','Table scan':'Full table scan'}}
+const repairs={config:'Enable feature',index:'Rebuild index',cache:'Refresh cache'}
+const normal={config:'On',cache:'current',index:'Indexed'}
+function graphic(k,v){
+ const ok=v===normal[k]
+ const svg=body=>`<svg viewBox="0 0 210 64" aria-hidden="true">${body}</svg>`
+ if(k==='config')return svg(`<rect x="55" y="9" width="100" height="46" rx="23" fill="currentColor" opacity=".14"/><circle cx="${ok?131:79}" cy="32" r="17" fill="currentColor"/><text x="${ok?84:127}" y="37" text-anchor="middle">${v}</text>`)
+ if(k==='cache')return svg(`<g stroke="currentColor" stroke-width="1.6" fill="white"><path d="M19 14v24a23 6 0 0 0 46 0V14"/><ellipse cx="42" cy="14" rx="23" ry="6"/><path d="M141 10h43v29M135 16h43v29h-43z"/></g><text x="42" y="61" text-anchor="middle">Source</text><text x="157" y="61" text-anchor="middle">Copy</text><text x="42" y="36" text-anchor="middle">v2</text><text x="157" y="35" text-anchor="middle">${ok?'v2':'v1'}</text><text x="100" y="37" text-anchor="middle" style="font-size:29px">${ok?'=':'≠'}</text>`)
+ return svg(Array.from({length:7},(_,i)=>`<rect x="${7+i*28}" y="18" width="22" height="28" rx="3" fill="currentColor" opacity="${i===5?1:ok?.1:.28}"/>`).join('')+`<path d="${ok?'M10 8H158V15M152 10L158 15L164 10':'M9 53H197L190 48M197 53L190 58'}" stroke="currentColor" stroke-width="2" fill="none"/>`)
 }
-
-function inputs() {
-  const a = {}
-  for (const el of form.elements)
-    if (el.name) a[el.name] = ["range", "number"].includes(el.type) || el.dataset.int ?
-      Number(el.value) : el.value
-  return a
+function draw(){
+ const {phase:p,tool:t,values:vs,trace,remaining}=r
+ const ready=p==='ready',used=3-remaining.length
+ $('report').textContent=settings.report.trim()||issues[fault][1]
+ $('agent').textContent=busy?'Investigating…':used+' of '+settings.budget+' checks used'
+ $('nodes').innerHTML=tools.map(k=>{
+  const v=vs[k],active=t===k
+  $('w'+k).classList.toggle('active',active)
+  const check=trace.find(x=>x[0]===k)
+  const pending=t===k&&p==='pending'
+  const color=pending?'warn':v!==normal[k]?'bad':check?'good':''
+  const status=check?.[1]==='blocked'?'Check blocked':pending?'Pending approval':labels[k][v]
+  return `<button class="node ${color} ${active?'focus':''}" data-tool="${k}" ${ready&&remaining.includes(k)&&!busy?'':'disabled'}><strong>${names[k]}</strong><div class="figure">${graphic(k,v)}</div><small>${status}</small></button>`
+ }).join('')
+ const issue={cache:'The database has the new value. The cache still serves the old one.',config:'The feature is switched off in the database.',index:'SQLite scans the table because the lookup index is missing.'}
+ const verdict=trace.find(x=>x[0]===t)?.[1]
+ const action=(key,text,cls='primary')=>`<button data-act="${key}" class="${cls}" ${key==='rollback'?'id="undo"':''}>${text}</button>`
+ let title='',hint='',buttons='',tone=''
+ if(ready){
+   title=!used?'Where should the agent look?':verdict==='clear'?names[t]+' looks healthy':verdict==='blocked'?'That check was blocked':'One fault remains'
+   hint=!used?'Let the agent choose a check, or click a component to inspect it yourself.':'Check another component. The system is still unhealthy.'
+   buttons=action('agent',used?'Next agent check':'Run agent →')
+ }else if(p==='found'){
+   title=names[t]+' fault confirmed';hint=issue[t];tone='bad'
+   buttons=action('deny','Read only','')+action('stage',repairs[t])
+ }else if(p==='pending'){
+   title='Repair pending';tone='warn';hint='The change is visible inside the transaction. Commit to save it or roll back to undo it.'
+   buttons=action('rollback','Roll back','')+action('commit','Commit & verify')
+ }else{
+   const ok=p==='done'
+   title=ok?'Recovered':p==='rolled'?'Rolled back · unresolved':p==='denied'?'Read only · unresolved':'Check limit reached'
+   hint=ok?'A fresh database check confirms all three components are healthy.':p==='rolled'?'The database undid the change. The original fault is still present.':p==='denied'?'The diagnosis was confirmed. No changes were made.':'The system is still unhealthy. Try another strategy or allow more checks.'
+   tone=ok?'good':'bad';buttons=action('start','Try again')
+ }
+ $('title').textContent=title;$('title').className=tone;$('hint').textContent=hint;$('buttons').innerHTML=buttons
+ $('trail').textContent=(settings.blocked!=='none'?'Blocked: '+settings.blocked+' · ':'')+(used?trace.filter(x=>tools.includes(x[0])).map(x=>names[x[0]]+' · '+x[1]).join('   /   '):'Operator view · the agent only receives its own signals or report')
 }
-
-function labels() {
-  for (const el of form.querySelectorAll('#advanced input[type=range]')) {
-    el.parentElement.querySelector("output").textContent = el.dataset.values ? el.dataset.values.split(",")[el.value] :
-      el.value + (el.dataset.unit || "")
+async function run(action){
+ if(busy)return
+ busy=true
+ $('message').textContent=''
+ const strategy=$('strategy').value
+ document.querySelectorAll('[data-fault]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fault===fault))
+ document.querySelectorAll('main button,nav button,select').forEach(b=>b.disabled=true)
+ $('agent').textContent=action==='agent'&&['qwen','hybrid'].includes(strategy)?'Running Qwen on CPU…':'Checking SQLite…'
+ try{
+  const res=await fetch('/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...settings,fault,strategy,token:r?.token||'',action})})
+  const data=await res.json()
+  if(!res.ok)throw Error(data.error||'Cannot run this step. Restart the incident.')
+  r=data
+  if(action==='agent'||tools.includes(action)){
+    $('agent').textContent='Checking '+names[r.tool].toLowerCase()+'…'
+    $('w'+r.tool).classList.add('active')
+    await new Promise(done=>setTimeout(done,420))
   }
+ }catch(e){$('message').textContent=e.message;if(action==='start')r=null}
+ finally{
+  busy=false
+  document.querySelectorAll('main button,nav button,select').forEach(b=>b.disabled=false)
+  if(r)draw()
+  else{$('agent').textContent='Restart required';$('nodes').replaceChildren();$('buttons').replaceChildren();$('hint').textContent='';$('title').textContent='No active incident';$('details').disabled=true}
+ }
 }
-let sequence = 0,
-  timer, playing, last, params
-
-function state(text, err = false) {
-  msg.textContent = text;
-  msg.className = err ? "error" : ""
+$('faults').onclick=e=>{
+ const b=e.target.closest('[data-fault]')
+ if(!b||busy)return
+ fault=b.dataset.fault;settings.report='';run('start')
 }
-async function call(url, a) {
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(a)
-  })
-  if (!response.headers.get("content-type")?.includes("json")) throw Error(
-    "Local service returned an invalid response.")
-  const result = await response.json()
-  if (!response.ok) throw Error(result.error || "Request rejected")
-  return result
+$('buttons').onclick=e=>{if(e.target.dataset.act)run(e.target.dataset.act)}
+$('nodes').onclick=e=>{const b=e.target.closest('[data-tool]');if(b&&!b.disabled)run(b.dataset.tool)}
+$('reset').onclick=$('strategy').onchange=()=>run('start')
+$('settings').onclick=()=>{
+ for(const [k,v] of Object.entries(settings))$('options').elements[k].value=v
+ $('configDialog').showModal()
 }
-
-function stop() {
-  clearInterval(playing);
-  playing = null;
-  if ($("play")) $("play").textContent = +$("step").value >= +$("step").max ? "Replay" : "Play"
+$('options').onsubmit=e=>{
+ e.preventDefault()
+ settings=Object.fromEntries(new FormData(e.target))
+ settings.budget=+settings.budget;settings.seed=+settings.seed
+ $('configDialog').close();run('start')
 }
-
-function show(r, a) {
-  last = r;
-  params = a
-  const slider = $("step")
-  if (slider) {
-    slider.max = r.trace.length;
-    slider.value = r.trace.length
-    $("player").hidden = false
-  }
-  stop(); paint()
+$('defaults').onclick=()=>{$('options').reset();$('strategy').value='learned';$('options').requestSubmit()}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+$('details').onclick=()=>{
+ $('log').innerHTML=`<p>${esc(r.report)}</p><ol>${r.trace.map(row=>'<li>'+row.map(esc).join(' · ')+'</li>').join('')}</ol>
+ <b>Telemetry classifier scores</b><p>${tools.map(k=>names[k]+' '+(100*r.scores[k]).toFixed(1)+'%').join(' · ')}</p>
+ <p>Source: ${esc(r.values.source)} · Cache: ${esc(r.values.cache)} · Flag: ${esc(r.values.config)} · ${esc(r.values.index)}</p>
+ ${r.calls.map(c=>'<p>Local Qwen · '+esc(c.choice)+' · '+c.ms+' ms · '+c.prompt_tokens+' prompt tokens</p>').join('')}`
+ $('history').showModal()
 }
-
-function paint() {
-  const slider = $("step")
-  if (slider) $("position").textContent = slider.value + " / " + slider.max
-  document.querySelector("article").hidden=false
-  $("details").hidden=false
-  out.innerHTML = render(last, params, +slider.value)
-  $("log").innerHTML = evidence(last, +slider.value)
-}
-if ($("step")) {
-  $("step").oninput = () => {
-    stop();
-    paint()
-  }
-  $("play").onclick = () => {
-    if (playing) {
-      stop();
-      return
-    }
-    const s = $("step")
-    if (+s.value >= +s.max) s.value = 0
-    paint()
-    $("play").textContent = "Pause"
-    playing = setInterval(() => {
-      s.value = +s.value + 1;
-      paint();
-      if (+s.value >= +s.max) stop()
-    }, 950)
-  }
-}
-$("reset").onclick = () => {
-  form.reset(); form.elements.mode.value="repair"; $("advanced").open=false; document.querySelectorAll("details").forEach(el=>el.open=false);
-  change()
-}
-form.onsubmit = e => {
-  e.preventDefault();
-  update(true)
-}
-form.oninput = event => { if(event.target.id!=="step") change() }
-for(const b of document.querySelectorAll("[data-mode]")) b.onclick=()=>{
-  form.elements.mode.value=b.dataset.mode
-  change()
-}
-
-function change() {
-  stop();
-  sequence++;
-  clearTimeout(timer)
-  sync();
-  $("details").hidden=true;document.querySelector("article").hidden=true
-  labels()
-  timer = setTimeout(() => update(false), 55)
-}
-async function update(live) {
-  const id = ++sequence
-  clearTimeout(timer);
-  stop()
-  const a = inputs()
-  const costly = live && ["hybrid", "qwen", "guided", "compact"].includes(a.strategy)
-  if (costly) {
-    for (const el of form.elements) el.disabled = true
-    $("reset").disabled = true
-    document.querySelector("article").hidden=true; $("details").hidden=true; $("advanced").open=false;
-    out.replaceChildren();
-    $("player").hidden = true
-    state("Running Qwen on this laptop…")
-  }
-  try {
-    const result = await loadData(a, live)
-    if (id !== sequence) return
-    state("")
-    show(result, a)
-  } catch (e) {
-    if (id === sequence) {
-      state(e.message, true);
-      out.replaceChildren()
-      if ($("player")) $("player").hidden = true
-    }
-  } finally {
-    if (costly) {
-      for (const el of form.elements) el.disabled = false;
-      $("reset").disabled = false
-    }
-  }
-}
-
-function inference(r) {
-  if (!r.inference) return '<small>Baseline execution · no language model call</small>'
-  const {
-    model,
-    load_ms,
-    calls
-  } = r.inference
-  return '<div class="evidence"><b>' + esc(model) + '</b> · local CPU · ' + calls.length + ' model call(s)<br>Load ' +
-    load_ms + ' ms · inference ' + calls.reduce((n, c) => n + c.ms, 0) +
-    ' ms<details><summary>Constrained decisions</summary>' +
-    table(["Step", "Choices", "Output", "Prompt tokens", "Generated", "Time"], calls.map((c, i) => [i + 1, c.options
-      .length, c.choice, c.prompt_tokens, c.output_tokens, c.ms + " ms"
-    ])) +
-    '<small>Allowed outputs are restricted before sampling and checked again in Python. The executor owns all effects.</small></details></div>'
-}
-
-function benchmark(b) {
-  const names = ["fixed", "keywords", "learned", "qwen", "hybrid"]
-  const matrix = names.map(k => [k, b.correct.ordinary[k] + " / 12", b.correct.conflict[k] + " / 3", b.correct
-    .ambiguous[k] + " / 3"
-  ])
-  return '<h2>One-probe benchmark</h2><p>Saved evaluation · 18 authored reports. The text policies see different evidence from the telemetry classifier.</p>' +
-    table(["Policy", "Ordinary", "Conflicting", "Ambiguous"], matrix) +
-    '<details><summary>Inspect the reports and first choices</summary>' +
-    table(["Fault", "Qwen", "Hybrid", "Report"], b.rows.map(v => [v.fault, v.qwen, v.hybrid, v.report])) + '</details>'
-}
-fetch("/benchmark").then(response => response.ok ? response.json() : null).then(b => {
-  if (b) {
-    $("benchmark").hidden = false;
-    $("benchmark").innerHTML = benchmark(b)
-  }
-}).catch(() => {
-  document.querySelector("#benchmark").textContent = "Stored benchmark unavailable."
-})
-
-const titles={
-  cache:"I saved my changes. Why do I still see the old version?",
-  config:"The feature stopped working after an update.",
-  index:"Why is looking up one record so slow?",
-  compound:"The feature is off and my changes are missing."
-}
-function sync(){
-  const f=form.elements
-  $("headline").textContent=f.report.value.trim() || titles[f.fault.value]
-  $("run").hidden=!["hybrid","qwen"].includes(f.strategy.value)
-  for(const b of document.querySelectorAll("[data-mode]"))
-    b.setAttribute("aria-pressed",b.dataset.mode===f.mode.value)
-}
-async function loadData(a, live) {
-  const requested = a.strategy
-  if (!live && ["qwen", "hybrid", "guided", "compact"].includes(requested)) a.strategy = "learned"
-  const data = await call("/run", a)
-  data.preview = requested !== a.strategy
-  return data
-}
-
-const names={config:"Feature flag",cache:"Cache",index:"Lookup index"}
-const policies={learned:"Logistic regression",fixed:"Fixed order",keywords:"Keyword matching",hybrid:"Qwen + cross-check",qwen:"Qwen only"}
-function snapshot(tool,v){
-  if(!v) return ["Waiting","", ""]
-  if(tool==="cache"){
-    const old=v.includes("cache = old")
-    return [old?"Old copy":"Current copy","Database · current",old?"bad":"good"]
-  }
-  if(tool==="config"){
-    const off=v.endsWith("0")
-    return [off?"Disabled":"Enabled","Feature flag",off?"bad":"good"]
-  }
-  const scan=v.includes("SCAN")
-  return [scan?"Full scan":"Index used","Lookup plan",scan?"bad":"good"]
-}
-function stages(x,n,r){
-  const done=n>x.at && x.after!==undefined
-  const rolled=done && r.trace[x.at][0]==="rollback"
-  const cards=[["Before",x.before],[done?"During":n>x.at?"Write":"During",done?x.proposed:null],["After",done?x.after:null]]
-  return '<div class="stages">'+cards.map(([label,v],i)=>{
-    let [value,note,color]=snapshot(x.tool,v)
-    if(!v && n>x.at){value=i===1?"Blocked":"Unchanged";note="Read only";color=""}
-    if(i===2 && done)note=rolled?"Rolled back":"Committed"
-    if(i===1 && done)note="Pending commit"
-    return '<div><span class="tag">'+label+'</span><b class="'+color+'">'+value+'</b><small>'+note+'</small></div>'
-  }).join("")+'</div>'
-}
-function render(r,a,n){
-  const log=r.trace.slice(0,n),end=n===r.trace.length
-  const [op,result,note]=log.at(-1)||[]
-  const checks=log.filter(v=>names[v[0]]).length
-  const visible=r.evidence.filter(x=>x.at<=n)
-  const source=r.preview?"Preview · logistic regression":policies[a.strategy]
-  let title="Ready to replay",message="Follow the checks and watch the database change."
-  if(n){
-    title=names[op]||names[result]||op
-    message=note
-    if(op==="health"){title="Problem detected";message="The first health check failed. The agent must choose what to inspect."}
-    if(op==="Qwen"){title="Qwen suggests a check";message="Check the "+names[result].toLowerCase()+" next."}
-    if(result==="clear")message="This check found no fault."
-    if(result==="unavailable")message="This check is blocked."
-    if(result==="confirmed")message=note+". The database confirms the problem."
-    if(op==="repair"){title="Repair saved";message="The database accepted the change. Check overall health again."}
-    if(op==="rollback"){title="Repair rolled back";message="The change failed before it could be saved."}
-    if(result==="denied"){title="Read only";message="The agent cannot change the database."}
-  }
-  if(end){
-    title=r.ok?"Recovered":"Unresolved"
-    if(r.ok)message=({cache:"The cache now matches the database. A fresh check passed.",config:"The feature is enabled again. A fresh check passed.",index:"SQLite now uses the index to find the record.",compound:"The feature is enabled and the cached copy is current."})[a.fault]
-    else if(log.some(v=>v[0]==="rollback"))message=a.fault==="cache"?"The cache briefly matched the database. When the repair failed, the old copy returned.":"The repair looked successful, but the database undid it before saving."
-    else if(log.some(v=>v[1]==="denied"))message="The agent confirmed a fault. Read-only access prevented a repair."
-    else if(log.some(v=>v[1]==="unavailable"))message="A check was blocked. The final health check still failed."
-    else message="The agent ran out of checks before resolving the incident."
-  }
-  return '<div class="line"><strong id="result" class="'+(end?(r.ok?"good":"bad"):"")+'">'+esc(title)+'</strong><span id="source">'+source+' · '+checks+(checks===1?' check':' checks')+'</span></div><p>'+esc(message)+'</p>'+
-    visible.map(x=>stages(x,n,r)).join("")
-}
-function evidence(r,n){
-  return '<p>Report · '+esc(r.report)+'</p>'+r.evidence.filter(x=>x.at<=n).map(x=>{
-    const values=n>x.at && x.after!==undefined?[x.before,x.proposed,x.after]:[x.before]
-    return '<h2>SQLite · '+esc(x.tool)+'</h2>'+table(["Stage","Database observation"],values.map((v,i)=>[["Before","During","After"][i],v]))
-  }).join("")+'<h2>Event log</h2><ol class="log">'+r.trace.slice(0,n).map(([op,result,note],i)=>'<li><span>'+(i+1)+'</span><b>'+esc(op)+'</b><em>'+esc(result)+'</em><span>'+esc(note)+'</span></li>').join("")+
-  '</ol><h2>Initial telemetry ranking</h2>'+Object.entries(r.scores).map(([k,v])=>bar(k,v)).join("")+
-  '<small>Signals for configuration, cache and index · '+r.signals.join(" / ")+'</small>'+inference(r)
-}
-sync();
-labels();
-update(false)
+fetch('/benchmark').then(res=>res.json()).then(b=>{
+ $('bench').innerHTML='<table><tr><th>Policy</th><th>Ordinary</th><th>Conflict</th><th>Ambiguous</th></tr>'+['fixed','keywords','learned','qwen','hybrid'].map(k=>`<tr><td>${k}</td><td>${b.correct.ordinary[k]}/12</td><td>${b.correct.conflict[k]}/3</td><td>${b.correct.ambiguous[k]}/3</td></tr>`).join('')+'</table>'
+}).catch(()=>{$('bench').textContent='Benchmark unavailable'})
+run('start')
 </script></html>
