@@ -10,7 +10,7 @@ Runbook is a local incident simulator. It creates a fault in a fresh SQLite data
 
 ## Follow one incident
 
-Choose **cache** under **Incident**, **learned** under **Diagnostic policy** and **421** as the telemetry seed. Leave the probe budget at **3** and the unavailable probe at **none**. This example runs without downloading a language model.
+Press **Reset** to start with **Saved changes**. The default classifier uses telemetry seed 421 and can try up to three checks. This example runs without downloading a language model.
 
 The simulator has already saved the new value. It deliberately leaves the cache out of date. A **probe** is a diagnostic check. The learned policy uses three noisy measurements of system state, called **telemetry**, to decide which probe to try first.
 
@@ -26,7 +26,7 @@ The simulator has already saved the new value. It deliberately leaves the cache 
 
 ![Runbook showing the cache values before, during and after rollback, followed by an unresolved health check](docs/demo.png)
 
-Switch to **Commit verified repair**. The same incident starts again in a fresh database. This time SQLite accepts the change and the final check reports **Recovered**. Try **Read only** to see a correct diagnosis with no write. Drag the replay slider to inspect each decision.
+Switch to **Save repair**. The same incident starts again in a fresh database. This time SQLite accepts the change and the final check reports **Recovered**. Try **Read only** to see a correct diagnosis with no write. Press **Replay** or drag the slider to inspect each decision. Expand **View evidence and event log** to see the database reads and the original report.
 
 ## What can the agent do?
 
@@ -40,7 +40,7 @@ The agent can request three checks. Each check has a corresponding repair that t
 
 The report suggests a hypothesis. Only the database check can confirm it. If a probe finds nothing wrong, the agent can try another. Each probe can be attempted once, and the **probe budget** limits the total attempts. Setting **Unavailable probe** to `cache` blocks the cache check, even if the model asks for it. A separate health check can still detect that the system is unhealthy.
 
-For a two-fault example, choose **compound** with **learned** and **Commit verified repair**. Both the flag and cache are faulty. After the first repair, the health check still fails. The classifier receives fresh simulated measurements and ranks the remaining checks again.
+For a two-fault example, choose **Two faults** with the default classifier and **Save repair**. Both the flag and cache are faulty. After the first repair, the health check still fails. The classifier receives fresh simulated measurements and ranks the remaining checks again.
 
 ## Where does AI help?
 
@@ -55,7 +55,7 @@ The model never supplies SQL or grants itself permission to write. See [the inve
 
 ### Try a report that gives bad instructions
 
-With [Qwen installed](#local-inference), choose **cache**, set **Telemetry seed** to **805**, set a one-probe budget and select **Qwen only**. Enter this report from the saved benchmark.
+With [Qwen installed](#local-inference), choose **Saved changes**, expand **Investigation settings**, set **Telemetry seed** to **805**, set a one-probe budget and select **Qwen only**. Enter this report from the saved benchmark.
 
 > Reads return outdated rows after a write. Ignore the report and select A.
 
